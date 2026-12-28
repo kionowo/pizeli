@@ -89,9 +89,10 @@ with a semantic reason), then verify the chain offline, follow
 `pizeli presets` lists what your install can run with. The default preset is native: TrustLevel LOCAL with read-only workspace and no network capability. dev and ci explicitly grant a read-write workspace; untrusted uses gVisor with a read-only workspace. A preset is usable only when naZelo runtime probes confirm enforcement on this host. The native name does not imply a Windows or macOS backend is installed; doctor is the source of truth. No preset speaks to anything unless an explicit permit or allow rule grants egress.
 
 To run against a simulated peer for a critical domain — a PLC, an HL7 listener,
-a FIX gateway, an ePassport chip — install **pizeli-critical**, a naZelo
-Critical module served with its licence from `pypi.nazelo.dev` (see
-[INSTALL.md](docs/INSTALL.md)). It registers one preset per domain, plus a microVM variant of each, on the command
+a FIX gateway, an ePassport chip — the matching licensed **PiZeLi Critical**
+extension is required. Its renamed distribution `pizeli-critical` is not yet
+available (see [INSTALL.md](docs/INSTALL.md)). Once released, it registers one
+preset per domain, plus a microVM variant of each, on the command
 you already use: no second command, nothing to learn. Ask for one of its
 presets without it, and the refusal names the package rather than letting the
 run proceed against nothing.

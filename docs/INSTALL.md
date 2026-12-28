@@ -109,9 +109,10 @@ absent. See [Getting started](GETTING-STARTED.md#5-have-the-run-sealed-by-a-thir
 
 Everything above runs the workload against nothing — the default policy is
 deny-all. To run it against a PLC, an HL7 listener, a FIX gateway or an
-ePassport chip, install **pizeli-critical**. It is a naZelo Critical
-module: it is served from the licence-gated index `pypi.nazelo.dev`, not from
-PyPI, with the licence key from your purchase email:
+ePassport chip, the matching licensed **PiZeLi Critical** extension is required.
+The renamed `pizeli-critical` distribution is not yet released. The following
+commands will apply when the matching licensed release becomes available from
+`pypi.nazelo.dev` (not PyPI), using the licence key from your purchase email:
 
 ```bash
 pip install --no-deps nazelo-critical pizeli-critical \
