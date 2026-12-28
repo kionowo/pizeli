@@ -90,12 +90,13 @@ with a semantic reason), then verify the chain offline, follow
 
 To run against a simulated peer for a critical domain — a PLC, an HL7 listener,
 a FIX gateway, an ePassport chip — the matching licensed **PiZeLi Critical**
-extension is required. Its renamed distribution `pizeli-critical` is not yet
-available (see [INSTALL.md](docs/INSTALL.md)). Once released, it registers one
-preset per domain, plus a microVM variant of each, on the command
-you already use: no second command, nothing to learn. Ask for one of its
-presets without it, and the refusal names the package rather than letting the
-run proceed against nothing.
+extension is required. The licensed distribution `pizeli-critical` is available
+on request, with a matching `nazelo-critical` wheel. See the [Critical installation
+guide](docs/INSTALL.md#run-against-a-simulated-critical-peer) for the GPV-protected
+installer; a bare licence key does not open the private index. The extension
+registers one preset per domain, plus a microVM variant of each, on the command
+you already use: no second command. Ask for one of its presets without it, and
+the refusal names the package rather than letting the run proceed against nothing.
 
 ## Documentation
 

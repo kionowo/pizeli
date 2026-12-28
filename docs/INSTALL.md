@@ -110,19 +110,39 @@ absent. See [Getting started](GETTING-STARTED.md#5-have-the-run-sealed-by-a-thir
 Everything above runs the workload against nothing — the default policy is
 deny-all. To run it against a PLC, an HL7 listener, a FIX gateway or an
 ePassport chip, the matching licensed **PiZeLi Critical** extension is required.
-The renamed `pizeli-critical` distribution is not yet released. The following
-commands will apply when the matching licensed release becomes available from
-`pypi.nazelo.dev` (not PyPI), using the licence key from your purchase email:
+The commercial licence is annual, per organisation and purchased domain, on
+[request](https://nazelo.dev/critical/). The licensed wheels are delivered from
+`https://pypi.nazelo.dev/`, not PyPI. The product requires a proof-backed GPV
+package entitlement as well as a licence key; entering the key alone in a
+pip URL will be refused.
+
+Use Python 3.12 for the licensed extension. Install the free engine and the
+public Sawabona SDK from ordinary PyPI, then obtain the installer:
 
 ```bash
-pip install --no-deps nazelo-critical pizeli-critical \
-  --index-url "https://__token__:$NAZELO_LICENSE_KEY@pypi.nazelo.dev/"
-pizeli presets   # one preset per domain, plus a microVM variant
+python -m pip install pizeli sawabona-sdk
+git clone --depth 1 https://github.com/kionowo/pizeli.git
+python pizeli/scripts/install-critical.py
 ```
 
-`--index-url` rather than `--extra-index-url`: with an extra index pip takes
-the highest version it finds anywhere, so a package published elsewhere under
-the same name could be installed in its place.
+If you already have this repository, update it and run
+`python scripts/install-critical.py` from its root. The installer asks for
+your licence key locally, obtains a short-lived proof-backed GPV grant and
+installs the two matching private wheels through the dedicated index. It does
+not add another index, put the credential in the command line or change your
+pip settings. The temporary credential is removed when installation finishes.
+
+For naZelo Critical alone, use the same installer with the engine-only option:
+
+```bash
+python -m pip install nazelo sawabona-sdk
+python pizeli/scripts/install-critical.py --engine-only
+```
+
+Place the separately issued, signed offline licence token in your local
+naZelo licence directory as directed when your order is fulfilled. Only the
+domains named by that signed token are enabled. Linux and the relevant
+isolation/enforcement backend are still required for actual Critical runs.
 
 **No new command.** Installing it adds its presets to the one you already use:
 the package registers them on the `pizeli.presets` entry point, and
