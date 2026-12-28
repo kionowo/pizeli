@@ -13,7 +13,7 @@ def test_public_api_is_identical():
 def test_distribution_and_commands():
     distribution = metadata.distribution("pizeli")
     assert distribution.version == pizeli.__version__
-    assert set(distribution.metadata["Requires-Python"].split(",")) == {">=3.12", "<3.13"}
+    assert set(distribution.metadata["Requires-Python"].split(",")) == {">=3.12", "<3.15"}
     commands = {entry.name: entry.value for entry in distribution.entry_points
                 if entry.group == "console_scripts"}
     assert commands["pizeli"] == commands["nazelo-trust"]

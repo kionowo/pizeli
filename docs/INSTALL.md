@@ -21,10 +21,10 @@ You do not need everything to start. Each capability builds on the last:
 
 ## 1. The harness and the Python engines
 
-Python 3.12 — the one version nazelo and pimatika-nazelo support and test.
+Python 3.12, 3.13 or 3.14, on a platform for which PimaTika provides a wheel.
 
 ```bash
-python3.12 -m venv ~/.venvs/pizeli && . ~/.venvs/pizeli/bin/activate
+python3 -m venv ~/.venvs/pizeli && . ~/.venvs/pizeli/bin/activate
 pip install "pizeli[transparency]"   # pulls in nazelo, pimatika, pimatika-nazelo
 pizeli doctor                        # → Isolate READY
 ```
@@ -35,7 +35,7 @@ cbor2); leave it out if you anchor with Rekor, a ledger or nothing.
 **From release wheels** (no index for the four packages of the stack): put
 the four wheels side by side — `pizeli` from this release, `nazelo`
 from naZelo's, and `pimatika-nazelo` (pure Python) and `pimatika` (built for
-your platform and Python 3.12) from PimaTika's — and install from that
+your platform and interpreter) from PimaTika's — and install from that
 directory; everything else comes from the index as usual:
 
 ```bash

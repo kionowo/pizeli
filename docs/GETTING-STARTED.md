@@ -10,7 +10,7 @@ Full setup detail is in [INSTALL.md](INSTALL.md).
 ## 1. Install
 
 ```bash
-pip install pizeli        # Python 3.12; pulls in nazelo, pimatika, pimatika-nazelo
+pip install pizeli        # Python 3.12–3.14; pulls in nazelo, pimatika, pimatika-nazelo
 pizeli doctor             # → Isolate READY
 ```
 

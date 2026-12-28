@@ -47,7 +47,7 @@ policy engine is involved.
 ## Install
 
 ```bash
-pip install pizeli        # Python 3.12
+pip install pizeli        # Python 3.12–3.14
 ```
 
 Or from release wheels, without an index for the stack's own packages — see
