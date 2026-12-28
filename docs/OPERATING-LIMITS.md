@@ -1,6 +1,6 @@
 # Operating limits & precautions — read before you rely on it
 
-naZelo Trust states, in the code and here, exactly what each control proves and
+PiZeLi states, in the code and here, exactly what each control proves and
 where it stops. None of the limits below is a defect; each is a boundary you must
 know so you neither over-trust a result nor mis-configure a policy. The rule
 underneath all of them: **enforcement is real, but read what it actually
@@ -203,7 +203,7 @@ token, no action) — enforced by the runtime that admits the action, not by a
 kernel. They are labelled as such; they are not a substitute for a network/kernel
 boundary, they are the layer above it.
 
-A `nazelo-trust run` does not route the workload's own actions through the gate.
+A `pizeli run` does not route the workload's own actions through the gate.
 It probes the gate the permit builds — every declared class authorises, an
 undeclared class and an unapproved HITL class are refused — and seals that as
 `actions.gate.checked`, **Observed**. It never carries an `actions.enforced`

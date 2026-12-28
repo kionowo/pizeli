@@ -1,6 +1,6 @@
 # The conclusive test — all three bricks, for real
 
-End-to-end proof that naZelo Trust does what it claims: **PimaTika decides** each
+End-to-end proof that PiZeLi does what it claims: **PimaTika decides** each
 egress from a signed permit, **naZelo enforces** the decision on the wire, **Litatoli
 seals** it all into one signed chain, joined by one `run_id`. Run as root with
 eBPF on 2026-08-11.
@@ -151,7 +151,7 @@ The sandbox lifecycle (seq 4–10) is sealed in **causal order** —
 `create → grant → exec → blocked → allowed → revoke → destroy` — whose relative
 ordering the `test_deterministic_local_e2e` test asserts directly. Note the tail:
 the lifecycle entries are sealed as the run happens, but `nazelo.workload.output`
-and `nazelo.run.sealed` (seq 11–12) are sealed by naZelo Trust at **collection
+and `nazelo.run.sealed` (seq 11–12) are sealed by PiZeLi at **collection
 time** — after `destroy`, when it has the retrieved result in hand. So the chain
 is not a claim that all twelve entries occurred in strict temporal order; it is a
 signed, ordered record whose lifecycle segment matches causality.

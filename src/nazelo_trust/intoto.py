@@ -1,4 +1,4 @@
-"""Project a validated naZelo Trust run into an in-toto **runtime-enforcement**
+"""Project a validated PiZeLi run into an in-toto **runtime-enforcement**
 attestation — and verify one WITHOUT the runtime.
 
 Division of labour (no duplication):

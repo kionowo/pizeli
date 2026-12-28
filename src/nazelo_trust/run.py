@@ -1,6 +1,6 @@
-"""The naZelo Trust run: one command, one run_id, optional Litatoli seal.
+"""The PiZeLi run: one command, one run_id, optional Litatoli seal.
 
-naZelo Trust wires the engines that were built to work together, and stamps a
+PiZeLi wires the engines that were built to work together, and stamps a
 single ``run_id`` onto everything so one key joins the whole story of a run
 (ADR-0005). The intended stack is three bricks:
 
@@ -24,8 +24,8 @@ This is deliberately *not* a pluggable framework. It is the tuned integration of
 these bricks, sealed by default unless the caller explicitly requests no seal.
 
 naZelo is the integration seam: it already carries the Litatoli recorder and its
-own egress controller. naZelo Trust's job over raw ``nazelo run`` is to turn them ON
-by default — ``nazelo run`` seals nothing (a ``NullEvidenceRecorder``); naZelo Trust
+own egress controller. PiZeLi's job over raw ``nazelo run`` is to turn them ON
+by default — ``nazelo run`` seals nothing (a ``NullEvidenceRecorder``); PiZeLi
 seals runs into a Litatoli chain by default and refuses to pretend when it cannot; explicit no-seal runs remain unsealed.
 """
 from __future__ import annotations
@@ -74,12 +74,12 @@ from nazelo.tokens import issue_token, new_execution_profile
 
 from . import presets
 
-#: Overrides where naZelo Trust keeps its per-user state (the default chains).
+#: Overrides where PiZeLi keeps its per-user state (the default chains).
 STATE_DIR_ENV = "NAZELO_TRUST_STATE_DIR"
 
 
 def state_dir() -> Path:
-    """Where naZelo Trust keeps what belongs to the user and not to a project.
+    """Where PiZeLi keeps what belongs to the user and not to a project.
 
     ``$NAZELO_TRUST_STATE_DIR``, else ``$XDG_STATE_HOME/nazelo-trust``, else
     ``~/.local/state/nazelo-trust``. Never the workspace: that is the one
@@ -212,7 +212,7 @@ def _refuse_chain_under(evidence_log: Path, paths, why: str) -> None:
 
 
 class TrustError(RuntimeError):
-    """A naZelo Trust run could not be set up (never raised for a non-zero exit)."""
+    """A PiZeLi run could not be set up (never raised for a non-zero exit)."""
 
 
 class WitnessError(TrustError):
@@ -234,7 +234,7 @@ def _ensure_signing_key() -> None:
     """Make sure naZelo has a capability-token signing key.
 
     naZelo deliberately has no random fallback — a stable key must be shared when
-    tokens issued by one process are verified by another. In naZelo Trust the
+    tokens issued by one process are verified by another. In PiZeLi the
     issuer and the executor are the SAME process, so an ephemeral key is both
     correct and safe: the token never leaves this run. A deployment that splits
     issuance from execution sets ``NAZELO_SIGNING_KEY`` and we honour it.
@@ -254,7 +254,7 @@ def _ensure_signing_key() -> None:
 
 @dataclass
 class TrustResult:
-    """The outcome of one naZelo Trust run.
+    """The outcome of one PiZeLi run.
 
     ``sealed`` answers the only question an assessor asks first: did the
     evidence actually make it into the signed chain, or is this a green result
@@ -424,7 +424,7 @@ def _resolve_litatoli_binary(explicit: Optional[str]) -> Optional[str]:
 
 @dataclass
 class TrustRun:
-    """A configured naZelo Trust runner. Reusable across runs; each run mints (or
+    """A configured PiZeLi runner. Reusable across runs; each run mints (or
     is handed) its own ``run_id``.
 
     Args:
@@ -784,7 +784,7 @@ class TrustRun:
                 raise TrustError(
                     f"egress was allowed but it cannot be enforced here [{code}]: "
                     f"{detail} Or drop the allow-rules to run with no network. "
-                    "naZelo Trust will not run an egress-granting workload it "
+                    "PiZeLi will not run an egress-granting workload it "
                     "cannot enforce."
                 )
             egress_controller = EbpfEgressController(recorder)
@@ -826,7 +826,7 @@ class TrustRun:
                 raise TrustError(
                     f"--l7 was asked for and there is no L7 contract to enforce "
                     f"[{code}]: {detail} Drop --l7 to run with the kernel filter "
-                    "alone. naZelo Trust will not silently run without the "
+                    "alone. PiZeLi will not silently run without the "
                     "interposition it was asked for."
                 )
 
@@ -870,7 +870,7 @@ class TrustRun:
             raise TrustError(
                 f"the {type(backend).__name__} isolation backend, which preset "
                 f"{self.preset!r} runs on, is not available on this host: "
-                f"{_backend_unavailable_reason(backend)}. `nazelo-trust doctor` "
+                f"{_backend_unavailable_reason(backend)}. `pizeli doctor` "
                 "checks the same thing.")
 
         # ── Workload binding — BEFORE anything runs. The permit signed the digests

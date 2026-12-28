@@ -422,7 +422,7 @@ _LIMITS = (
     "published somewhere you do not control.",
     "This page reads the chain and nothing else. The assurance level a run "
     "claims, and an attestation's witness receipt, are checked by "
-    "nazelo-trust verify.",
+    "pizeli verify.",
 )
 
 

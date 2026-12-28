@@ -5,7 +5,7 @@ name: Release draft
 # of the stack, installs nazelo-trust from them into a clean environment and
 # seals a run with that install. Publishing the draft is a person's act.
 #
-# The release carries nazelo-trust's wheel and sdist only. pimatika-nazelo's
+# The release carries pizeli's wheel and sdist only. pimatika-nazelo's
 # wheel ships with PimaTika's release and goes to PyPI from there; a second
 # build here had the same contents but different bytes, so it failed the
 # other release's SHA256SUMS. nazelo's and pimatika's wheels come with their
@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: nazelo-trust's wheel and sdist
+      - name: pizeli's wheel and sdist
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip build twine

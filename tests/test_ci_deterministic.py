@@ -76,8 +76,8 @@ def _missing_prereqs():
         missing.append("litatoli signing keys")
     if not _can_elevate():
         missing.append("root / passwordless sudo")
-    if not shutil.which("nazelo-trust"):
-        missing.append("nazelo-trust on PATH")
+    if not shutil.which("pizeli"):
+        missing.append("pizeli on PATH")
     return missing
 
 
@@ -137,7 +137,7 @@ def test_deterministic_local_e2e():
         f"PIMATIKA_CLI={_pimatika_cli()}",
         f"NAZELO_TRUST_WS={ws}",
         "RUN_ID=CI-DETERMINISTIC",
-        f"PATH={lit_dir}:{os.path.dirname(shutil.which('nazelo-trust'))}:/usr/sbin:/usr/bin:/bin",
+        f"PATH={lit_dir}:{os.path.dirname(shutil.which('pizeli'))}:/usr/sbin:/usr/bin:/bin",
         # `sudo` clears the environment, so the development licence has to be
         # named here explicitly. This is also the shape a real deployment
         # takes: under sudo the token is found through SUDO_USER's home or

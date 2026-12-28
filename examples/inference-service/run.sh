@@ -7,8 +7,8 @@
 #
 #   1. builds the release and signs its permit: one destination, the collector,
 #      and the digests of the code, the config and the dependencies;
-#   2. runs it through naZelo Trust: checked, decided, filtered, sealed;
-#   3. reads the run back as one page (`nazelo-trust report`);
+#   2. runs it through PiZeLi: checked, decided, filtered, sealed;
+#   3. reads the run back as one page (`pizeli report`);
 #   4. writes the same permit as cluster egress policies (`pimatika_kubernetes`);
 #   5. swaps the model, then redirects the config: both refused before launch.
 #
@@ -97,13 +97,13 @@ echo "code   $CODE"
 echo "config $CONF"
 echo "deps   $DEPS"
 
-# One run of the release (or of a copy of it) through naZelo Trust. -B keeps
+# One run of the release (or of a copy of it) through PiZeLi. -B keeps
 # Python from writing bytecode into the tree it was checked against.
 # Each run's chain is beside the workspaces, never in one: a chain the workload
 # can write is refused, since the workload could rewrite its own record.
 run_service() {
   local dir="$1" run_id="$2"
-  (cd "$dir" && nazelo-trust run \
+  (cd "$dir" && pizeli run \
       --evidence-log "$WS/chains/$(basename "$dir")/chain.jsonl" \
       --permit "$WS/permit.signed.yaml" \
       --code service --config config.json --dependencies vendor \
@@ -129,9 +129,9 @@ RECEIVED="$(wc -l < "$WS/collector.jsonl")"
 echo "collector received $RECEIVED batches"
 
 step "3. read the run back as one page"
-nazelo-trust report "$CHAIN" --pubkey "$WS/release.pubkey" --head "$WS/release.head" \
+pizeli report "$CHAIN" --pubkey "$WS/release.pubkey" --head "$WS/release.head" \
   -o "$WS/report.html"
-nazelo-trust report "$CHAIN" --pubkey "$WS/release.pubkey" --head "$WS/release.head" \
+pizeli report "$CHAIN" --pubkey "$WS/release.pubkey" --head "$WS/release.head" \
   --json > "$WS/report.json"
 python3 - "$WS/report.json" "$VENDOR_IP" <<'PY'
 import json, sys
@@ -158,7 +158,7 @@ attack() {
   set -e
   echo "exit $status, refused before launch: $(grep -o 'workload_identity\.[a-z_]*' "$WS/$name.out" | head -1)"
   if [ "$status" -eq 0 ]; then echo "ATTACK NOT REFUSED: $what" >&2; exit 1; fi
-  nazelo-trust report "$WS/chains/$name/chain.jsonl" \
+  pizeli report "$WS/chains/$name/chain.jsonl" \
     --pubkey "$WS/release.pubkey" -o "$WS/report-$name.html" 2>/dev/null || true
 }
 

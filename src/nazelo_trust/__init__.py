@@ -1,4 +1,4 @@
-"""naZelo Trust — run critical software through the trust stack, get proof.
+"""PiZeLi — run critical software through the trust stack, get proof.
 
 The three engines, built to work together, wired and sealed by default:
 
@@ -6,14 +6,14 @@ The three engines, built to work together, wired and sealed by default:
 
 One command, one ``run_id``, one signed evidence chain.
 
-    from nazelo_trust import TrustRun
+    from pizeli import TrustRun
     result = TrustRun(preset="dev").run("pytest -q")
     print(result.run_id, result.ok, result.evidence_log)
 """
 from __future__ import annotations
 
 __all__ = ["TrustError", "TrustResult", "TrustRun", "WitnessError"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def __getattr__(name: str):

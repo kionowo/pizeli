@@ -1,4 +1,4 @@
-"""Canonical evidence model + validator — the executable naZelo Trust contract.
+"""Canonical evidence model + validator — the executable PiZeLi contract.
 
 Single source of truth for the four non-fungible assurance classes and the
 fail-closed rules in ``docs/EVIDENCE-CONTRACT.md``. A producer assembles an

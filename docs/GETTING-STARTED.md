@@ -1,17 +1,17 @@
-# Getting started with naZelo Trust
+# Getting started with PiZeLi
 
 A guided first success. You will install the stack, run one sealed command, then
 run a permit-governed command that shows an ALLOW and a DENY, and finally verify the
 sealed chain offline.
 
-Each step ends where `nazelo-trust doctor` says the next capability is READY.
+Each step ends where `pizeli doctor` says the next capability is READY.
 Full setup detail is in [INSTALL.md](INSTALL.md).
 
 ## 1. Install
 
 ```bash
-pip install nazelo-trust        # Python 3.12; pulls in nazelo, pimatika, pimatika-nazelo
-nazelo-trust doctor             # → Isolate READY
+pip install pizeli        # Python 3.12; pulls in nazelo, pimatika, pimatika-nazelo
+pizeli doctor             # → Isolate READY
 ```
 
 For sealing you also need the `litatoli` binary on `PATH` (or point
@@ -19,7 +19,7 @@ For sealing you also need the `litatoli` binary on `PATH` (or point
 
 ```bash
 litatoli keygen                 # writes ~/.config/litatoli/{signing.key,ed25519.key}
-nazelo-trust doctor             # → Seal READY
+pizeli doctor             # → Seal READY
 ```
 
 `doctor` reports the capabilities in order — isolate → seal → egress → three
@@ -31,7 +31,7 @@ enforcement and the permit path, follow the eBPF and `pimatika-cli` steps in
 
 ```bash
 # Strict native preset: read-only workspace, deny-all network, sealed by default:
-nazelo-trust run -- pytest -q
+pizeli run -- pytest -q
 # run_id: 9f2c… · exit=0 · no egress (deny-all) · sealed → …/chain.jsonl
 ```
 
@@ -39,7 +39,7 @@ The default `native` preset requests a read-only workspace and deny-all
 network. naZelo probes whether this platform can enforce that profile, and
 Litatoli seals the run into a signed chain. If the platform backend is missing
 or cannot enforce a requested control, Trust refuses the run. If the command
-passes but the evidence cannot be sealed, naZelo Trust reports `NOT SEALED` and exits 3 — never a green pass.
+passes but the evidence cannot be sealed, PiZeLi reports `NOT SEALED` and exits 3 — never a green pass.
 
 **Where the chain is.** Out of the command's reach: one chain per workspace in
 your state directory, `~/.local/state/nazelo-trust/evidence/<workspace>-<hash>/chain.jsonl`
@@ -52,12 +52,12 @@ records written before the command started are still where they were.
 
 To allow specific egress without a permit, `--allow` rules are enforced by naZelo's
 own eBPF filter at the IP/port level. This turns on eBPF enforcement and requires
-the eBPF tooling; naZelo Trust refuses to run an egress-granting workload it
+the eBPF tooling; PiZeLi refuses to run an egress-granting workload it
 cannot enforce:
 
 ```bash
 # api.github.com's addresses, on ports 80 and 443 — nothing else:
-nazelo-trust run --allow api.github.com -- ./deploy.sh
+pizeli run --allow api.github.com -- ./deploy.sh
 ```
 
 Each rule widens what the command can reach, so add only what it needs. A
@@ -90,7 +90,7 @@ There are two ways to run.
   enforces, Litatoli seals — one `run_id`, one chain, one `permit_digest`.
 
 ```bash
-nazelo-trust run --permit policy.signed.yaml --code ./app --probe https://1.1.1.1 -- ./app
+pizeli run --permit policy.signed.yaml --code ./app --probe https://1.1.1.1 -- ./app
 # PimaTika (permit blake3:7c39…) decided:
 #   ALLOW  https://example.com
 #   DENY TARGET_NOT_IN_USAGE_CONTRACTS  https://1.1.1.1
@@ -105,7 +105,7 @@ the permit before the sandbox starts. `--config` and `--dependencies` add the
 other two:
 
 ```bash
-nazelo-trust run --permit policy.signed.yaml \
+pizeli run --permit policy.signed.yaml \
   --code ./app --config ./config.json --dependencies ./vendor -- ./app/main
 # … · admission: not-required · workload: verified
 ```
@@ -137,7 +137,7 @@ writes your own pair and `pimatika-cli sign-permit` signs with it.
 
 `nazelo run` is the engine, à la carte: it can seal to Litatoli and enforce
 egress with its eBPF filter, but by default it seals **nothing** (a null
-recorder). naZelo Trust is the opinionated integration: **sealed by default**,
+recorder). PiZeLi is the opinionated integration: **sealed by default**,
 egress **deny-all by default**, and it refuses to report a run as passed when its
 evidence could not be sealed. Pass `--no-seal` when you want naZelo isolation and
 optional PimaTika decisions without a Litatoli chain. That run is explicitly
@@ -172,7 +172,7 @@ beside it as `<statement>.dsse`. The statement binds to the code the permit
 verified (or, without a permit, to `--artifact-digest blake3:<hex>`):
 
 ```bash
-nazelo-trust run --permit policy.signed.yaml --code ./app \
+pizeli run --permit policy.signed.yaml --code ./app \
   --intoto out.json --sign -- ./app/main
 # attestation → out.json
 # signed → out.json.dsse
@@ -183,7 +183,7 @@ it has it, the chain:
 
 ```bash
 PUB=$(litatoli export-pubkey)      # handed over out of band
-nazelo-trust verify out.json --producer-key "$PUB" \
+pizeli verify out.json --producer-key "$PUB" \
   --evidence-log <the chain the run printed> --expected-signer "$PUB"
 ```
 
@@ -218,12 +218,12 @@ exits 2, 3, 4 or 5 is indistinguishable by the code alone: `--json` carries
 
 ### One page for one run
 
-`nazelo-trust report` reads the same chain back as one page, in the order a
+`pizeli report` reads the same chain back as one page, in the order a
 reviewer asks: was it the program the permit was signed for, what did PimaTika
 decide, what did the filter drop and let through, and does the record hold.
 
 ```bash
-nazelo-trust report examples/conclusive/sample-chain.jsonl \
+pizeli report examples/conclusive/sample-chain.jsonl \
   --pubkey examples/conclusive/sample-chain.pubkey \
   --head   examples/conclusive/sample-chain.head -o run.html
 ```
@@ -241,7 +241,7 @@ The program's own output is on the page, labelled as its own account: a program
 saying it was blocked is not evidence that it was, and the filter's counts sit
 in their own section. The page runs no script and loads nothing, so it opens
 offline. The assurance level and an attestation's witness receipt are not
-on it; `nazelo-trust verify` checks those.
+on it; `pizeli verify` checks those.
 
 ## 5. Have the run sealed by a third party
 
@@ -268,7 +268,7 @@ Then run with `--submit`:
 
 ```bash
 export NAZELO_SAAS_TOKEN=<a tenant token for naZelo SaaS>
-nazelo-trust run --preset ci --intoto stmt.json --sign --artifact-digest blake3:<hex> \
+pizeli run --preset ci --intoto stmt.json --sign --artifact-digest blake3:<hex> \
   --submit -- python3 build.py
 # sealed by Litatoli → entry 42 (new)
 ```
@@ -299,7 +299,7 @@ never deleted, so the runs it signed before stay verifiable.
 Bring your own correlation id (for example your CI run) and get machine output:
 
 ```bash
-nazelo-trust run --run-id "$CI_RUN_ID" --json -- cargo build
+pizeli run --run-id "$CI_RUN_ID" --json -- cargo build
 ```
 
 A run id is 1 to 128 characters — letters, digits and `. _ : @ + -`, starting
@@ -309,7 +309,7 @@ refused, since a second run under it would read as the same run.
 If you are in a Python codebase:
 
 ```python
-from nazelo_trust import TrustRun
+from pizeli import TrustRun
 
 result = TrustRun(preset="ci").run(["pytest", "-q"])
 assert result.ok                 # command passed AND evidence sealed

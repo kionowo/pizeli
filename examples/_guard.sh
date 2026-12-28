@@ -1,4 +1,4 @@
-# Shared guards for the naZelo Trust example runners. Source, don't execute.
+# Shared guards for the PiZeLi example runners. Source, don't execute.
 
 # Point an example at the keys committed beside its permits.
 #

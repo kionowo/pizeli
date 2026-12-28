@@ -25,7 +25,7 @@ jobs:
       # The files the published release carries — the ones release-draft.yml
       # built and tested — not a second build that nobody ran.
       #
-      # Only nazelo-trust's own, which is all the release carries; the filter
+      # Only pizeli's own, which is all the release carries; the filter
       # stays so that a file added to it later is never uploaded by accident.
       - name: The release's own files, checked against its SHA256SUMS
         env:
@@ -37,9 +37,9 @@ jobs:
           gh release download "$TAG" -R "$GITHUB_REPOSITORY"
           sha256sum -c SHA256SUMS
           rm SHA256SUMS
-          find . -maxdepth 1 -type f ! -name 'nazelo_trust-*' -delete
+          find . -maxdepth 1 -type f ! -name 'pizeli-*' -delete
           ls -l
-          test -n "$(ls nazelo_trust-*.whl)" && test -n "$(ls nazelo_trust-*.tar.gz)"
+          test -n "$(ls pizeli-*.whl)" && test -n "$(ls pizeli-*.tar.gz)"
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

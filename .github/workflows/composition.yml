@@ -171,12 +171,12 @@ jobs:
           sudo env "PATH=$PATH" "HOME=$HOME" \
             "NAZELO_TRUST_LITATOLI_BINARY=$NAZELO_TRUST_LITATOLI_BINARY" \
             "LITATOLI_KEY_FILE=$LITATOLI_KEY_FILE" "PIMATIKA_CLI=$PIMATIKA_CLI" \
-            nazelo-trust doctor
+            pizeli doctor
           # And as the user: Egress is blocked, and says by what.
-          (nazelo-trust doctor 2>&1 || true) | grep -E "Egress +blocked by: .*eBPF egress enforcement"
+          (pizeli doctor 2>&1 || true) | grep -E "Egress +blocked by: .*eBPF egress enforcement"
 
       - name: It installs from wheels into a clean environment, and seals a run
-        # `pip install nazelo-trust` failed before launch: `cryptography` was
+        # `pip install pizeli` failed before launch: `cryptography` was
         # imported and not declared, and pimatika-nazelo could not be installed
         # from source outside its uv workspace. Everything above ran from
         # editable checkouts, which hide both. So the four packages are built
@@ -194,19 +194,19 @@ jobs:
             --manifest-path _PIMATIKA/pimatika/python/Cargo.toml --out "$W"
           python -m venv "$V"
           "$V/bin/python" -m pip install --no-index --no-deps "$W"/*.whl
-          "$V/bin/python" -m pip install --find-links "$W" "nazelo-trust[transparency]"
+          "$V/bin/python" -m pip install --find-links "$W" "pizeli[transparency]"
           "$V/bin/python" -m pip check
           mkdir -p "$RUNNER_TEMP/clean-ws" && cd "$RUNNER_TEMP/clean-ws"
-          "$V/bin/python" -c "import nazelo_trust.run, nazelo_trust.witness_tsa, nazelo_trust.witness_scitt, pimatika, pimatika_nazelo.translate, nazelo.backends"
-          "$V/bin/nazelo-trust" --version
-          "$V/bin/nazelo-trust" run --run-id "clean-install-$GITHUB_RUN_ID" -- true
+          "$V/bin/python" -c "import pizeli, nazelo_trust.run, nazelo_trust.witness_tsa, nazelo_trust.witness_scitt, pimatika, pimatika_nazelo.translate, nazelo.backends"
+          "$V/bin/pizeli" --version
+          "$V/bin/pizeli" run --run-id "clean-install-$GITHUB_RUN_ID" -- true
 
       - name: No capability is refused without a reason
         # A refusal has to say WHICH refusal it is. `doctor` used to print
         # "blocked by: " with nothing after it for any capability blocked from
         # below, which is the one thing this project does not allow.
         run: |
-          nazelo-trust doctor 2>&1 | tee /tmp/doctor.txt || true
+          pizeli doctor 2>&1 | tee /tmp/doctor.txt || true
           if grep -qE "blocked by: *$" /tmp/doctor.txt; then
             echo "a capability is blocked and names nothing:" >&2
             grep -nE "blocked by: *$" /tmp/doctor.txt >&2

@@ -45,7 +45,7 @@ def test_the_obstacle_service_end_to_end():
         f"LITATOLI_ED25519_KEY_FILE={_ed_key_file()}",
         f"PIMATIKA_CLI={_pimatika_cli()}",
         f"NAZELO_TRUST_WS={ws}",
-        f"PATH={_litatoli_dir()}:{os.path.dirname(shutil.which('nazelo-trust'))}:/usr/sbin:/usr/bin:/bin",
+        f"PATH={_litatoli_dir()}:{os.path.dirname(shutil.which('pizeli'))}:/usr/sbin:/usr/bin:/bin",
         "NAZELO_MOCK_LICENSE=trust",
         # naZelo honours the mock licence only under ENVIRONMENT=test.
         "ENVIRONMENT=test",

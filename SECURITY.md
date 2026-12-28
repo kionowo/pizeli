@@ -18,7 +18,7 @@ otherwise; we will credit you in the release notes if you want to be named.
 
 ## What this covers
 
-The `nazelo-trust` package and command in this repository. The engines it
+The `pizeli` package and command in this repository. The engines it
 composes — naZelo, PimaTika and Litatoli — have their own `SECURITY.md`; a
 report about one of them goes to the same address. The latest release is the
 only version that gets fixes.
@@ -27,7 +27,7 @@ only version that gets fixes.
 
 In scope: a run reported or verified at a higher assurance than its evidence
 supports; a statement that claims more than its facts and is still accepted by
-`nazelo-trust verify`; a run that should have failed closed and did not; egress
+`pizeli verify`; a run that should have failed closed and did not; egress
 in a composed run beyond what the permit allowed.
 
 Not a vulnerability, because it is how the composition is built and documented:

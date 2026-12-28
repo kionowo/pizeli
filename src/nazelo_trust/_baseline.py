@@ -1,6 +1,6 @@
 """What a run needs, as data — and what is actually installed.
 
-`nazelo-trust doctor` reads both: the prerequisites to say what is missing, and
+`pizeli doctor` reads both: the prerequisites to say what is missing, and
 the installed versions to say what it is speaking to.
 
 This file used to carry a frozen "validated on" sentence and the four
@@ -13,7 +13,7 @@ stale.
 from __future__ import annotations
 
 #: The engines a composition is made of, in the order a reader meets them.
-COMPONENT_PACKAGES = ("nazelo-trust", "nazelo", "pimatika")
+COMPONENT_PACKAGES = ("pizeli", "nazelo", "pimatika", "pimatika-nazelo")
 
 #: Reported too when installed. An extension changes what the presets mean, so
 #: a report that named only the three engines would describe a different run
@@ -43,7 +43,7 @@ def versions() -> dict:
     return out
 
 
-# What a real (three-brick, enforcing) run needs. `nazelo-trust run` without a permit
+# What a real (three-brick, enforcing) run needs. `pizeli run` without a permit
 # and without egress needs only the Python packages + the litatoli binary.
 PREREQUISITES = {
     "python_pkg": ["nazelo", "pimatika", "yaml"],          # importable

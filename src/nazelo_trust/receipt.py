@@ -1,4 +1,4 @@
-"""Reading a run back from what naZelo Trust produced — for a party that did
+"""Reading a run back from what PiZeLi produced — for a party that did
 not run it.
 
 A run leaves two things on the producer's machine: the Litatoli chain it

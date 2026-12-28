@@ -55,7 +55,7 @@ vendor's address, so the filter drops the packets, and the drop is sealed with
 the address and the reason. The service never notices: the library swallows
 the error, as logging libraries do.
 
-**One page for the run.** `nazelo-trust report` reads the chain back: the three
+**One page for the run.** `pizeli report` reads the chain back: the three
 digests matched, PimaTika allowed the collector and denied the vendor, the
 filter dropped the vendor's packets and let 48 results through. The command
 exits 0 only because the chain verified against the pinned key and head.

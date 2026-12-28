@@ -1,14 +1,14 @@
-# naZelo Trust — the integration contract
+# PiZeLi — the integration contract
 
-**Version 0.1.0** (naZelo Trust 0.1.0, over naZelo 0.1.0 and the 0.1.0 releases of
+**Version 0.1.1** (PiZeLi 0.1.1, over naZelo 0.1.0 and the 0.1.0 releases of
 PimaTika and Litatoli). What follows is what the three of them guarantee
 together, what they need, and what they do not do. A run is sealed unless it
-asks not to be (`nazelo-trust run --no-seal`): the permit is still verified and
+asks not to be (`pizeli run --no-seal`): the permit is still verified and
 still decides, and the result says that nothing was sealed.
 
-## What naZelo Trust is (and is not)
+## What PiZeLi is (and is not)
 
-naZelo Trust is the **integrated trust offering** that composes three independent
+PiZeLi is the **integrated trust offering** that composes three independent
 products so a run is decided, enforced, and proven under one correlation id:
 
 - **PimaTika** decides — from a signed permit — what egress is allowed.
@@ -17,9 +17,9 @@ products so a run is decided, enforced, and proven under one correlation id:
 - **Litatoli** seals every step into a signed, chain-linked evidence log and
   verifies it.
 
-naZelo Trust is **not** a rename of naZelo, which remains the critical-runtime
+PiZeLi is **not** a rename of naZelo, which remains the critical-runtime
 product in its own right (`nazelo.dev`). naZelo, PimaTika and Litatoli each remain
-usable on their own. naZelo Trust is the value of the three fitting together.
+usable on their own. PiZeLi is the value of the three fitting together.
 
 ## How this is validated
 
@@ -43,13 +43,13 @@ baseline entry followed, so the page claimed a validation that no longer
 described anything. The CI does what the pin was pretending to do, against
 whatever revision each engine is actually at.
 
-`nazelo-trust doctor` prints the versions it is speaking to, read at runtime.
+`pizeli doctor` prints the versions it is speaking to, read at runtime.
 
 ## Prerequisites
 
 These are the prerequisites of the path this contract describes, where egress
 is granted and enforced. A run with no network — the default `native` preset —
-needs neither root nor the eBPF tooling; `nazelo-trust doctor` says what this
+needs neither root nor the eBPF tooling; `pizeli doctor` says what this
 host has.
 
 - Linux, **root** (a per-run network namespace needs `CAP_SYS_ADMIN`).

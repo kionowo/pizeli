@@ -8,7 +8,7 @@ An extension package registers its own. The critical-domain extension registers
 one preset per domain, each of which boots a simulated peer — a PLC, an HL7
 listener, a FIX gateway — and polices the conversation with it. Those presets
 cannot live here: this package is BUSL-1.1 and the critical-domain package is
-proprietary, so a hard dependency would make `pip install nazelo-trust` require
+proprietary, so a hard dependency would make `pip install pizeli` require
 a paid package.
 
 **An extension is found, not launched.** It declares an entry point in the
@@ -16,7 +16,7 @@ a paid package.
 what removed the extension's own console script: it existed only to guarantee
 its import happened before the command parsed `--preset`, which made
 `nazelo-trust-critical` a second command doing the same job as the first under
-a longer name. Installing the extension now adds its presets to `nazelo-trust`.
+a longer name. Installing the extension now adds its presets to `pizeli`.
 
 Registration is explicit and one-way. A name is claimed once; re-registering it
 raises rather than replacing, because a preset that silently changes meaning

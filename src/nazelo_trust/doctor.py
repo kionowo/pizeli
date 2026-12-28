@@ -1,4 +1,4 @@
-"""`nazelo-trust doctor` — a preflight for the integration stack.
+"""`pizeli doctor` — a preflight for the integration stack.
 
 The single biggest friction is not the code, it is the setup: is the litatoli
 binary here, are its keys configured, is pimatika-cli built, are the eBPF tools

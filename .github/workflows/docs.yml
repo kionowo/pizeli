@@ -2,8 +2,8 @@ name: docs
 
 # These docs are published on docs.nazelo.dev, not on a site of their own.
 #
-# naZelo Trust is a composition on naZelo and shares its brand and its domain,
-# so the family has one documentation site. `scripts/build-docs.sh` in the
+# PiZeLi is an independent composition of the three engines, and its
+# documentation currently lives alongside naZelo's. `scripts/build-docs.sh` in the
 # nazelo repository builds it from both repositories: that repo's `docs/` at the
 # root, and this one's as the `trust/` section.
 #

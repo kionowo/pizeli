@@ -53,7 +53,7 @@ sed -e "s#__TARGET__#http://$HOST_IP:$PORT#" -e "s#__CODE_DIGEST__#$CODE_DIGEST#
 
 cd "$WS"
 NAZELO_EBPF_COMPILE_TIMEOUT_S="${NAZELO_EBPF_COMPILE_TIMEOUT_S:-120}" \
-  nazelo-trust run \
+  pizeli run \
     --evidence-log "$CHAIN" \
     --permit permit.signed.yaml \
     --code probe.py \

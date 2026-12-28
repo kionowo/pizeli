@@ -75,7 +75,7 @@ def _require_cbor2():
     except ImportError as e:  # pragma: no cover - clear failure, not a silent skip
         raise RuntimeError(
             "the SCITT witness needs the 'transparency' extra: pip install "
-            "nazelo-trust[transparency] (cbor2)"
+            "pizeli[transparency] (cbor2)"
         ) from e
 
 

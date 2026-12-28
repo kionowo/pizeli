@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nazelo-trust"
-version = "0.1.0"
-description = "Run critical software through the trust stack — naZelo execution, PimaTika policy, Litatoli evidence — sealed by default, correlated by one run_id."
+name = "pizeli"
+version = "0.1.1"
+description = "PiZeLi Trust Bundle: run software through the trust stack — naZelo execution, PimaTika policy, Litatoli evidence — sealed by default, correlated by one run_id."
 readme = "README.md"
 # What the whole stack runs on, which is the narrowest of its parts: nazelo
 # and pimatika-nazelo both declare >=3.12,<3.13 (every workflow runs 3.12, and
@@ -21,7 +21,7 @@ keywords = ["sandbox", "policy", "evidence", "attestation", "supply-chain", "tru
 # Everything imported directly, declared directly — not left to arrive
 # through another package's dependencies. `cryptography` was imported by the
 # witnesses and the run and declared only for the tests, so a plain
-# `pip install nazelo-trust` worked only because nazelo happened to need it.
+# `pip install pizeli` worked only because nazelo happened to need it.
 dependencies = [
     "nazelo>=0.1.0",            # isolation + the Litatoli recorder seam
     "pimatika>=0.1.0",          # the policy brick: permit-driven egress decisions
@@ -60,13 +60,15 @@ dev = [
 ]
 
 [project.scripts]
-nazelo-trust = "nazelo_trust.cli:trust_main"        # naZelo + PimaTika + Litatoli
+pizeli = "nazelo_trust.cli:trust_main"        # PiZeLi: naZelo + PimaTika + Litatoli
+# Transitional CLI alias for existing scripts. Do not install both distributions.
+nazelo-trust = "nazelo_trust.cli:trust_main"
 
 [project.urls]
 Homepage = "https://nazelo.dev"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nazelo_trust"]
+packages = ["src/nazelo_trust", "src/pizeli"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

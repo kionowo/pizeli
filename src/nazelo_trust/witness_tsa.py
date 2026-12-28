@@ -29,7 +29,7 @@ def _require_asn1crypto():
     except ImportError as e:  # pragma: no cover - clear failure, not a silent skip
         raise RuntimeError(
             "the TSA witness needs the 'transparency' extra: pip install "
-            "nazelo-trust[transparency] (asn1crypto)"
+            "pizeli[transparency] (asn1crypto)"
         ) from e
 
 

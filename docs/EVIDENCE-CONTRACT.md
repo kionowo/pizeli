@@ -1,6 +1,6 @@
-# naZelo Trust — Evidence Contract (v0.1-draft)
+# PiZeLi — Evidence Contract (v0.1-draft)
 
-The **canonical, format-agnostic model of what naZelo Trust proves.** Wire
+The **canonical, format-agnostic model of what PiZeLi proves.** Wire
 formats (native bundle, in-toto, EAT, SCITT) are **projections** of this model.
 This document is the invariant; everything downstream — emitters, verifier,
 witness, admission policy — implements it.
@@ -75,7 +75,7 @@ are recorded `inconclusive` with their error, and the suite fails closed on
 them. Each result is sealed in the main run as `nazelo.adversarial.probe`; a
 record the chain does not take marks its probe `sealed: false` in the
 statement, fails the suite, keeps the run below `attested`, and is named by
-`nazelo-trust run`. The
+`pizeli run`. The
 reader matches those records one to one with the statement's probes — a
 recorded probe the statement leaves out, a breach among them, refuses the
 run — compares probe, boundary and outcome, and derives which probes decide
@@ -143,7 +143,7 @@ the verifier, against the key the relying party pins.
 5. **A record counts once it is in the chain.** With `--no-fail-closed` the
    Litatoli recorder answers `verified` for an entry it could not seal, so the
    run goes on; its answer also carries `persisted: false`. The run lists every
-   such event in `evidence_lost`, `nazelo-trust run` prints them, and any one
+   such event in `evidence_lost`, `pizeli run` prints them, and any one
    keeps the ceiling below `attested`. The final `nazelo.run.sealed` marker
    counts as sealed only when it is persisted.
 

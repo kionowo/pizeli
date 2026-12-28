@@ -18,10 +18,10 @@ _README = (_DOCS.parent / "README.md").read_text(encoding="utf-8")
 
 
 def _commands(text):
-    """Every `nazelo-trust run` command in a fenced block, continuation lines joined."""
+    """Every `pizeli run` command in a fenced block, continuation lines joined."""
     blocks = re.findall(r"```bash\n(.*?)```", text, flags=re.S)
     joined = "\n".join(b.replace("\\\n", " ") for b in blocks)
-    return [line for line in joined.splitlines() if "nazelo-trust run" in line]
+    return [line for line in joined.splitlines() if "pizeli run" in line]
 
 
 def test_no_example_pairs_a_host_with_a_port_rule_for_every_destination():

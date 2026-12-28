@@ -1,16 +1,16 @@
-"""The ``nazelo-trust`` command — the language-agnostic surface of naZelo Trust.
+"""The ``pizeli`` command — the language-agnostic surface of PiZeLi.
 
 A dev in any language does not import this package; they run the command and
 read the ``run_id`` and the evidence path back. Python is an implementation
 detail that never surfaces.
 
-    nazelo-trust run -- pytest -q
-    nazelo-trust run --allow api.github.com -- ./deploy.sh
-    nazelo-trust run --run-id $CI_RUN --json -- cargo build
+    pizeli run -- pytest -q
+    pizeli run --allow api.github.com -- ./deploy.sh
+    pizeli run --run-id $CI_RUN --json -- cargo build
 
 A relying party verifies the portable attestation with no producer runtime:
 
-    nazelo-trust verify att.json --trusted-witness-key rekor.pem
+    pizeli verify att.json --trusted-witness-key rekor.pem
 """
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ from .run import TrustRun, TrustError, WitnessError, dsse_path_for, find_dsse
 
 
 @click.group()
-@click.version_option(version=__version__, message="naZelo Trust %(version)s — naZelo · PimaTika · Litatoli")
+@click.version_option(version=__version__, message="PiZeLi %(version)s — naZelo · PimaTika · Litatoli")
 def main() -> None:
-    """naZelo Trust — run critical software through the trust stack, get proof."""
+    """PiZeLi — run critical software through the trust stack, get proof."""
 
 
 @main.command(
@@ -737,7 +737,7 @@ def product_entry(product, version=None):
     return _main
 
 
-trust_main = product_entry("naZelo Trust")
+trust_main = product_entry("PiZeLi")
 
 
 if __name__ == "__main__":  # pragma: no cover
