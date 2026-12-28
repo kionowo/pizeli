@@ -45,6 +45,6 @@ run in production and audit it; you may not offer a third party a hosted or
 managed service that runs their software through the trust stack, or embed it
 in a product that competes with it. On the Change Date, 2030-12-23, it converts
 to the Apache License 2.0. The terms are in
-[`LICENSE`](https://github.com/kionowo/nazelo-trust/blob/main/LICENSE).
+[`LICENSE`](https://github.com/kionowo/pizeli/blob/main/LICENSE).
 
 For alternative arrangements: <support@nazelo.dev>

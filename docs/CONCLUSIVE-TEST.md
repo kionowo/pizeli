@@ -6,16 +6,16 @@ seals** it all into one signed chain, joined by one `run_id`. Run as root with
 eBPF on 2026-08-11.
 
 Everything here is **committed and reproducible** — the permit, the probe, the
-runner, and a captured sample chain live in [`examples/conclusive/`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/).
+runner, and a captured sample chain live in [`examples/conclusive/`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/).
 
 **Sibling conclusive runs (also root, also non-KVM).** The same
 `examples/conclusive/` directory now carries three more, each proving a V2
 enforcement end-to-end at the kernel:
 
-- [`run_sg.sh`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/run_sg.sh) — **service-graph narrowing**: a
+- [`run_sg.sh`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/run_sg.sh) — **service-graph narrowing**: a
   contract-permitted target that is not an out-edge of this service is dropped by
   the eBPF filter, not merely un-projected.
-- [`run_l7.sh`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/run_l7.sh) + `l7_in_sandbox.py` — **L7
+- [`run_l7.sh`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/run_l7.sh) + `l7_in_sandbox.py` — **L7
   in-sandbox**: the workload reaches an allowed host ONLY through the stream proxy
   (bypass lock), a direct connection is dropped, a forbidden host is dropped by
   the proxy.
@@ -25,7 +25,7 @@ enforcement end-to-end at the kernel:
 ## Deterministic variant for CI
 
 The run above uses `example.com` and its public IP — fine as an internet smoke
-test, but not reproducible. [`examples/ci/run-deterministic.sh`](https://github.com/kionowo/nazelo-trust/blob/main/examples/ci/run-deterministic.sh)
+test, but not reproducible. [`examples/ci/run-deterministic.sh`](https://github.com/kionowo/pizeli/blob/main/examples/ci/run-deterministic.sh)
 (driven by the `test_deterministic_local_e2e` test) removes both the internet and
 DNS dependencies:
 
@@ -63,7 +63,7 @@ that skip into a failure, for a dedicated privileged CI job).
 
 ## The policy — a signed permit
 
-[`examples/conclusive/permit.signed.yaml`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/permit.signed.yaml)
+[`examples/conclusive/permit.signed.yaml`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/permit.signed.yaml)
 declares ONE usage contract and `default_policy: DENY`:
 
 ```yaml
@@ -89,7 +89,7 @@ sudo env PATH="/path/to/litatoli/dir:$PATH" examples/conclusive/run.sh
 ```
 
 Nothing to configure: the permit it runs is signed with the keys committed in
-[`examples/conclusive/keys/`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/keys/),
+[`examples/conclusive/keys/`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/keys/),
 and the script uses them. They are published on purpose — the enforcer verifies
 a permit's signature before it will load it, so an example signed with a private
 key is an example only its author can run. For your own runs, `litatoli keygen`
@@ -121,7 +121,7 @@ Three bricks, each doing its own job:
 
 ## The evidence — one chain, both bricks, verified
 
-[`examples/conclusive/sample-chain.jsonl`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/sample-chain.jsonl)
+[`examples/conclusive/sample-chain.jsonl`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/sample-chain.jsonl)
 is the actual chain from the run above:
 
 ```text

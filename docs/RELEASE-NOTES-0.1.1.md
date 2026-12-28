@@ -6,7 +6,7 @@ The three engines and the evidence and enforcement contracts are unchanged.
 - Install the distribution `pizeli` and use the command `pizeli`.
 - Import the documented Python API with `from pizeli import TrustRun`.
 - Python 3.12, 3.13 and 3.14 are covered by the composition matrices.
-  This requires naZelo >=0.1.1 and PimaTika and pimatika-nazelo >=0.1.2.
+  This requires naZelo >=0.1.1 and PimaTika and pimatika-nazelo >=0.1.3.
   The optional Critical extension has separate compatibility requirements.
 
 ## Migration

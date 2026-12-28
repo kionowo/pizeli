@@ -119,7 +119,7 @@ same format. The verified code digest is also the artifact digest an
 
 A committed, reproducible version of this run — with the signed permit, the probe,
 the runner, and a captured sample chain — is in
-[`examples/conclusive/`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/) and explained in
+[`examples/conclusive/`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/) and explained in
 [CONCLUSIVE-TEST.md](CONCLUSIVE-TEST.md). Run it:
 
 ```bash
@@ -127,7 +127,7 @@ sudo env PATH="/path/to/litatoli/dir:$PATH" examples/conclusive/run.sh
 ```
 
 Nothing to configure: the permit it runs is signed with the keys committed in
-[`examples/conclusive/keys/`](https://github.com/kionowo/nazelo-trust/blob/main/examples/conclusive/keys/),
+[`examples/conclusive/keys/`](https://github.com/kionowo/pizeli/blob/main/examples/conclusive/keys/),
 and the script uses them. They are published on purpose — the enforcer verifies
 a permit's signature before it will load it, so an example signed with a private
 key is an example only its author can run. For your own runs, `litatoli keygen`
@@ -318,7 +318,7 @@ print(result.run_id, result.evidence_log, result.seal_problem)
 
 ## Next
 
-- [A real service, end to end](https://github.com/kionowo/nazelo-trust/tree/main/examples/inference-service)
+- [A real service, end to end](https://github.com/kionowo/pizeli/tree/main/examples/inference-service)
   — an ONNX service with a vendored library that phones home: built, signed,
   run, read back, written as cluster policies, and attacked twice.
 - [Operating limits](OPERATING-LIMITS.md) — what each control proves and where it
