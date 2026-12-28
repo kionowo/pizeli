@@ -12,8 +12,8 @@ from dataclasses import replace
 
 import pytest
 
-from nazelo_trust import presets
-from nazelo_trust.run import TrustError, TrustRun
+from pizeli import presets
+from pizeli.run import TrustError, TrustRun
 
 
 def test_the_three_built_in_presets_are_registered():
@@ -97,8 +97,8 @@ def test_a_registered_preset_is_the_one_that_runs(tmp_path, monkeypatch):
     ).run(["true"])
 
     assert result.backend == "extension"
-    assert seen["request"].owner == "nazelo-trust"
-    assert seen["backend_kwargs"]["profile"].owner == "nazelo-trust"
+    assert seen["request"].owner == "pizeli"
+    assert seen["backend_kwargs"]["profile"].owner == "pizeli"
 
 
 def test_an_unknown_preset_stops_the_run(tmp_path):
@@ -170,9 +170,9 @@ def test_replacing_a_preset_keeps_the_built_ins_untouched(monkeypatch):
 def test_doctor_names_an_installed_extension():
     """An extension changes what the presets mean, so a report naming only the
     three engines would describe a different run from the one that happened."""
-    from nazelo_trust import _baseline
+    from pizeli import _baseline
 
-    assert "nazelo-trust-critical" in _baseline.OPTIONAL_PACKAGES
+    assert "pizeli-critical" in _baseline.OPTIONAL_PACKAGES
     reported = _baseline.versions()
     # The three engines are always named, present or not.
     for name in _baseline.COMPONENT_PACKAGES:
@@ -188,7 +188,7 @@ def test_an_installed_extension_is_pointed_at_its_own_commands(monkeypatch):
     monkeypatch.setattr(presets, "_extension_is_installed", lambda: True)
     message = presets.unknown_preset_message("modbus")
     assert "is installed" in message
-    assert "nazelo-trust-critical" in message
+    assert "pizeli-critical" in message
 
 
 def test_checking_for_the_extension_does_not_import_it(monkeypatch):
@@ -196,9 +196,9 @@ def test_checking_for_the_extension_does_not_import_it(monkeypatch):
     a paid surface to someone who asked for the free one."""
     import sys
 
-    monkeypatch.delitem(sys.modules, "nazelo_trust_critical", raising=False)
+    monkeypatch.delitem(sys.modules, "pizeli_critical", raising=False)
     presets._extension_is_installed()
-    assert "nazelo_trust_critical" not in sys.modules
+    assert "pizeli_critical" not in sys.modules
 
 
 class TestExtensionsAreFound:
@@ -257,7 +257,7 @@ class TestExtensionsAreFound:
 
 def test_native_preset_is_read_only_without_egress():
     from nazelo.tokens import TrustLevel
-    from nazelo_trust import presets
+    from pizeli import presets
 
     preset = presets.get("native")
     profile = preset.build_profile(presets.PresetRequest(

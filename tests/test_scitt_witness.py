@@ -18,8 +18,8 @@ cbor2 = pytest.importorskip("cbor2")
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from nazelo_trust.witness import HeadRecord, head_commitment
-from nazelo_trust.witness_scitt import (
+from pizeli.witness import HeadRecord, head_commitment
+from pizeli.witness_scitt import (
     HDR_ALG, ALG_ES256, HDR_VDS, VDS_RFC9162_SHA256, HDR_VDP, VDP_INCLUSION,
     ScittReceipt,
     ScittWitness,

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from nazelo_trust.otlp import _clean_target, run_to_otlp
+from pizeli.otlp import _clean_target, run_to_otlp
 
 
 def _seal(event, details):

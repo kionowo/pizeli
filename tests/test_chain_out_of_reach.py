@@ -1,6 +1,6 @@
 """The evidence chain is out of the workload's reach, and the run proves it.
 
-Found before launch: the default chain was ``.nazelo-trust/evidence/chain.jsonl``
+Found before launch: the default chain was ``.pizeli/evidence/chain.jsonl``
 in the workspace, which ``dev`` mounts read-write. A workload ran ``rm`` on it;
 the chain restarted at seq 1 without the records sealed before the command
 started (the profile, the PimaTika decisions, the workload check), and
@@ -26,13 +26,13 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-import nazelo_trust.run as run_mod
-from nazelo_trust.cli import main
-from nazelo_trust.run import TrustError, TrustRun, default_evidence_log, state_dir
+import pizeli.run as run_mod
+from pizeli.cli import main
+from pizeli.run import TrustError, TrustRun, default_evidence_log, state_dir
 
 
 def _litatoli():
-    return os.environ.get("NAZELO_TRUST_LITATOLI_BINARY") or shutil.which("litatoli")
+    return os.environ.get("PIZELI_LITATOLI_BINARY") or shutil.which("litatoli")
 
 
 needs_litatoli = pytest.mark.skipif(not _litatoli(), reason="litatoli binary not built")
@@ -50,7 +50,7 @@ class _Result:
 def _backend(monkeypatch, during=None):
     """Every preset runs on a backend whose command is *during*: what a
     workload able to reach the chain would do to it."""
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         def __init__(self, **kw):
@@ -84,7 +84,7 @@ def test_a_chain_in_the_workspace_is_refused_before_anything_is_written(tmp_path
     _backend(monkeypatch)
     ws = tmp_path / "ws"
     ws.mkdir()
-    log = ws / ".nazelo-trust" / "evidence" / "chain.jsonl"
+    log = ws / ".pizeli" / "evidence" / "chain.jsonl"
     with pytest.raises(TrustError, match="could delete or rewrite its own record"):
         TrustRun(workspace=ws, evidence_log=log).run(["true"])
     assert not log.exists()
@@ -117,7 +117,7 @@ def test_the_cli_refuses_an_evidence_log_in_the_workspace(tmp_path):
     ws.mkdir()
     res = CliRunner().invoke(main, [
         "run", "--workspace", str(ws),
-        "--evidence-log", str(ws / ".nazelo-trust/evidence/chain.jsonl"), "--", "true"])
+        "--evidence-log", str(ws / ".pizeli/evidence/chain.jsonl"), "--", "true"])
     assert res.exit_code == 2, res.output
     assert "could delete or rewrite" in res.output
 
@@ -233,7 +233,7 @@ def test_an_older_run_verifies_against_the_chain_it_shares(tmp_path, monkeypatch
 
 
 def test_verify_refuses_a_statement_without_a_span_against_a_chain(tmp_path, monkeypatch):
-    from nazelo_trust import cli
+    from pizeli import cli
 
     class _P:
         stdout = json.dumps({"overall_ok": True, "specs": []})
@@ -264,12 +264,12 @@ def test_a_workload_in_dev_cannot_reach_the_default_chain(tmp_path):
     The default one is not in its filesystem, the run is sealed, and the
     chain verifies with the run's records intact."""
     ws = tmp_path / "ws"
-    (ws / ".nazelo-trust" / "evidence").mkdir(parents=True)
+    (ws / ".pizeli" / "evidence").mkdir(parents=True)
     log = default_evidence_log(ws)
     r = TrustRun(workspace=ws, litatoli_binary=_litatoli(),
                  intoto_out=tmp_path / "out.json",
                  artifact_digest="blake3:" + "aa" * 32).run(
-        ["/bin/sh", "-c", f"rm -rf .nazelo-trust; rm -f {log}; true"], run_id="RM-DEV")
+        ["/bin/sh", "-c", f"rm -rf .pizeli; rm -f {log}; true"], run_id="RM-DEV")
     assert r.sealed is True, r.seal_problem
     assert r.evidence_log == log and log.exists()
     res = _verify(tmp_path / "out.json", log)

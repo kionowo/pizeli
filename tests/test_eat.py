@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from nazelo_trust.eat import (NAZELO_POSTURE_PROFILE, decode_eat_jwt,
+from pizeli.eat import (NAZELO_POSTURE_PROFILE, decode_eat_jwt,
                               encode_eat_jwt, posture_eat_claims, public_key_hex,
                               verify_eat_against_statement)
 

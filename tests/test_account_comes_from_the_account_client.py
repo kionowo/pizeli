@@ -1,9 +1,9 @@
-"""`nazelo-trust account` comes from the optional account client, and nothing names
+"""`pizeli account` comes from the optional account client, and nothing names
 the client's old module paths.
 
 The account client moved out of two modules of an older package (`cli_auth`
 and `engine_refusal`) into a distribution of its own, and the old modules were
-deleted with no alias. The import in `nazelo_trust.cli` is optional and
+deleted with no alias. The import in `pizeli.cli` is optional and
 swallows ImportError, so a stale path would not fail: `account` would just disappear.
 Hence: the old paths are named nowhere in the package — as text, and as
 imports, since `from <old package> import cli_auth` never writes the dotted
@@ -18,9 +18,9 @@ from pathlib import Path
 
 import pytest
 
-import nazelo_trust
+import pizeli
 
-_PACKAGE = Path(nazelo_trust.__file__).resolve().parent
+_PACKAGE = Path(pizeli.__file__).resolve().parent
 # The module `cli.py` imports for `account`. The client's old package is named
 # after the same root, so the deleted paths are derived from it.
 _CLIENT = "lisaba_saas_client"
@@ -86,6 +86,6 @@ def test_no_file_of_the_package_names_a_deleted_module():
 
 def test_with_the_client_installed_account_is_attached():
     pytest.importorskip(_CLIENT)
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
 
     assert "account" in main.commands

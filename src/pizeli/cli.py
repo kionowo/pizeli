@@ -67,10 +67,10 @@ def main() -> None:
               help="Correlation id to stamp across all three bricks. Generated if omitted.")
 @click.option("--evidence-log", default=None, type=click.Path(),
               help="Where the Litatoli chain is written (default: one chain per workspace "
-                   "under ~/.local/state/nazelo-trust/evidence, or $NAZELO_TRUST_STATE_DIR). "
+                   "under ~/.local/state/pizeli/evidence, or $PIZELI_STATE_DIR). "
                    "A path the workload can write — the workspace included — is refused.")
 @click.option("--litatoli-binary", default=None, type=click.Path(),
-              help="Path to the litatoli sealing binary (else $NAZELO_TRUST_LITATOLI_BINARY / PATH).")
+              help="Path to the litatoli sealing binary (else $PIZELI_LITATOLI_BINARY / PATH).")
 @click.option("--no-seal", "no_seal", is_flag=True, default=False,
               help=("Run naZelo and optional PimaTika without a Litatoli chain; "
                     "result is explicitly unsealed."))
@@ -362,7 +362,7 @@ def presets_cmd(as_json) -> None:
     rows = [
         {"name": p.name,
          "summary": p.summary,
-         "provided_by": p.provided_by or "nazelo-trust"}
+         "provided_by": p.provided_by or "pizeli"}
         for p in _presets.all_presets()
     ]
     if as_json:
@@ -376,7 +376,7 @@ def presets_cmd(as_json) -> None:
         if _presets._extension_is_installed():
             click.echo(
                 f"{_presets.CRITICAL_EXTENSION} is installed. Its domain "
-                f"presets are listed by nazelo-trust-critical presets."
+                f"install PiZeLi Critical and list its presets with pizeli presets."
             )
         else:
             click.echo(
@@ -652,7 +652,7 @@ def _verify_chain_and_head(binary, evidence_log, expected_signer, stmt):
             and isinstance(span.get("first_entry"), str)):
         return False, ("the attestation carries no chain_span, so nothing says where "
                        "the run begins in this chain; its records before the command "
-                       "ran cannot be checked (produced by an older nazelo-trust?)")
+                       "ran cannot be checked (produced by an older pizeli?)")
     verified = _verified_seqs(report)
     entries = _read_entries(Path(evidence_log))
     first, last = entry_at(entries, span["first_seq"]), entry_at(entries, span["last_seq"])
@@ -747,7 +747,7 @@ if __name__ == "__main__":  # pragma: no cover
 # Signing in without leaving the terminal.
 #
 # The whole flow comes from the optional account client — the RFC 8252
-# loopback sign-in and the session file at ~/.config/nazelo-trust/session.json in 0600 — shared
+# loopback sign-in and the session file at ~/.config/pizeli/session.json in 0600 — shared
 # with the operator's other products, so that a repair lands everywhere at once.
 #
 # The client is not declared here, not even as an extra: it is on no package
@@ -758,7 +758,7 @@ try:  # pragma: no cover — the client is optional for an offline install
 
     main.add_command(
         _build_account(
-            product="nazelo-trust",
+            product="pizeli",
             default_gateway="https://api.nazelo.dev",
             env_var="NAZELO_SAAS_URL",
             # Nothing to buy: the composition is free, and the hosted

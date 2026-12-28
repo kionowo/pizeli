@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pizeli"
-version = "0.1.1"
+version = "0.1.2"
 description = "PiZeLi Trust Bundle: run software through the trust stack — naZelo execution, PimaTika policy, Litatoli evidence — sealed by default, correlated by one run_id."
 readme = "README.md"
 # All three interpreter versions are covered by the composition and native
@@ -56,9 +56,7 @@ dev = [
 ]
 
 [project.scripts]
-pizeli = "nazelo_trust.cli:trust_main"        # PiZeLi: naZelo + PimaTika + Litatoli
-# Transitional CLI alias for existing scripts. Do not install both distributions.
-nazelo-trust = "nazelo_trust.cli:trust_main"
+pizeli = "pizeli.cli:trust_main"        # PiZeLi: naZelo + PimaTika + Litatoli
 
 [project.urls]
 Homepage = "https://github.com/kionowo/pizeli"
@@ -66,7 +64,7 @@ Repository = "https://github.com/kionowo/pizeli"
 Documentation = "https://docs.nazelo.dev/trust/"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nazelo_trust", "src/pizeli"]
+packages = ["src/pizeli"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

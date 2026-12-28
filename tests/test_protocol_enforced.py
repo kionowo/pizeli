@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 
-from nazelo_trust.run import (
+from pizeli.run import (
     _protocol_blocks_from_chain,
     _protocol_enforced_assertion,
     _RunScope,

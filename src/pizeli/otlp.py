@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import urlparse
 
-SERVICE_NAME = "nazelo-trust"
+SERVICE_NAME = "pizeli"
 
 
 def _clean_target(target: Optional[str]) -> Optional[str]:
@@ -168,7 +168,7 @@ def run_to_otlp(statement: dict, evidence_log: Path, *, at_ns: int,
 
     return {"resourceSpans": [{
         "resource": {"attributes": [_attr("service.name", SERVICE_NAME)]},
-        "scopeSpans": [{"scope": {"name": "nazelo-trust"}, "spans": spans}],
+        "scopeSpans": [{"scope": {"name": "pizeli"}, "spans": spans}],
     }]}
 
 

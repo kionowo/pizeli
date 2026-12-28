@@ -14,7 +14,7 @@ import hashlib
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
-from nazelo_trust.witness_ledger import HttpLedgerWitness, _entry_hash
+from pizeli.witness_ledger import HttpLedgerWitness, _entry_hash
 
 
 class FakeLedger:

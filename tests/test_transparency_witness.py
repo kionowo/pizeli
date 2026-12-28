@@ -20,7 +20,7 @@ import pytest
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from nazelo_trust.witness import (
+from pizeli.witness import (
     HeadRecord,
     RekorWitness,
     TransparencyReceipt,
@@ -140,7 +140,7 @@ def _witness(log: FakeRekorLog) -> RekorWitness:
 
 
 def test_rfc6962_root_matches_for_trees_of_growing_size():
-    from nazelo_trust.witness import _root_from_inclusion_proof
+    from pizeli.witness import _root_from_inclusion_proof
 
     leaves = [_leaf_hash(bytes([i])) for i in range(1, 6)]
     for size in range(1, 6):
@@ -309,20 +309,20 @@ def test_witness_satisfies_the_run_usage_pattern():
 
 
 # --- LIVE: a real submission to a real Rekor, opt-in only --------------------
-# Never runs in CI (no env var, no network). Set NAZELO_TRUST_REKOR_URL to a
+# Never runs in CI (no env var, no network). Set PIZELI_REKOR_URL to a
 # STAGING log (e.g. https://rekor.sigstage.dev) to exercise the real path. Only a
 # commitment (sha256 of a synthetic head) is logged — never any real content.
 
 
 @pytest.mark.skipif(
-    not os.environ.get("NAZELO_TRUST_REKOR_URL"),
-    reason="live Rekor test — set NAZELO_TRUST_REKOR_URL (use a STAGING log)",
+    not os.environ.get("PIZELI_REKOR_URL"),
+    reason="live Rekor test — set PIZELI_REKOR_URL (use a STAGING log)",
 )
 def test_live_submission_to_a_real_rekor_verifies_against_the_logs_own_key():
     import urllib.request
 
-    base = os.environ["NAZELO_TRUST_REKOR_URL"].rstrip("/")
-    head = "blake3:nazelo-trust-live-test-do-not-treat-as-real"
+    base = os.environ["PIZELI_REKOR_URL"].rstrip("/")
+    head = "blake3:pizeli-live-test-do-not-treat-as-real"
     sent = {}
 
     w = RekorWitness(base_url=base)

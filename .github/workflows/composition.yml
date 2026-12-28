@@ -6,7 +6,7 @@ name: composition
 # built and a signing key is on disk. Anywhere else the engines are absent, the
 # tests that need one skip, and the run reports green while proving nothing
 # about the only thing this package does. So the job builds the engines rather
-# than hoping for them, and NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE=1 turns a
+# than hoping for them, and PIZELI_REQUIRE_COMPOSITION_COVERAGE=1 turns a
 # missing one into a hard error instead of a quiet skip.
 # Minutes: runs on demand - a manual run, [ci] in the commit message, or a pull request labelled ci.
 on:
@@ -142,7 +142,7 @@ jobs:
           BIN=$PWD/_LITATOLI/litatoli/target/release/litatoli
           mkdir -p "$HOME/.config/litatoli"
           "$BIN" keygen
-          echo "NAZELO_TRUST_LITATOLI_BINARY=$BIN" >> "$GITHUB_ENV"
+          echo "PIZELI_LITATOLI_BINARY=$BIN" >> "$GITHUB_ENV"
           echo "PIMATIKA_CLI=$PWD/_PIMATIKA/pimatika/target/release/pimatika-cli" >> "$GITHUB_ENV"
           echo "LITATOLI_KEY_FILE=$HOME/.config/litatoli/signing.key" >> "$GITHUB_ENV"
 
@@ -155,7 +155,7 @@ jobs:
 
       - name: The suite, with the whole stack demanded
         env:
-          NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE: "1"
+          PIZELI_REQUIRE_COMPOSITION_COVERAGE: "1"
         run: python -m pytest tests -v -ra --timeout=300
 
       - name: The command answers for itself
@@ -173,7 +173,7 @@ jobs:
         run: |
           set -eux
           sudo env "PATH=$PATH" "HOME=$HOME" \
-            "NAZELO_TRUST_LITATOLI_BINARY=$NAZELO_TRUST_LITATOLI_BINARY" \
+            "PIZELI_LITATOLI_BINARY=$PIZELI_LITATOLI_BINARY" \
             "LITATOLI_KEY_FILE=$LITATOLI_KEY_FILE" "PIMATIKA_CLI=$PIMATIKA_CLI" \
             pizeli doctor
           # And as the user: Egress is blocked, and says by what.
@@ -184,7 +184,7 @@ jobs:
         # imported and not declared, and pimatika-nazelo could not be installed
         # from source outside its uv workspace. Everything above ran from
         # editable checkouts, which hide both. So the four packages are built
-        # as wheels, nazelo-trust is installed from them into a venv that has
+        # as wheels, pizeli is installed from them into a venv that has
         # seen no checkout — every other dependency from the index — and that
         # install runs a sealed command. The four are installed --no-deps
         # first, so a same-named package on the index can never stand in.
@@ -201,7 +201,7 @@ jobs:
           "$V/bin/python" -m pip install --find-links "$W" "pizeli[transparency]"
           "$V/bin/python" -m pip check
           mkdir -p "$RUNNER_TEMP/clean-ws" && cd "$RUNNER_TEMP/clean-ws"
-          "$V/bin/python" -c "import pizeli, nazelo_trust.run, nazelo_trust.witness_tsa, nazelo_trust.witness_scitt, pimatika, pimatika_nazelo.translate, nazelo.backends"
+          "$V/bin/python" -c "import pizeli, pizeli.run, pizeli.witness_tsa, pizeli.witness_scitt, pimatika, pimatika_nazelo.translate, nazelo.backends"
           "$V/bin/pizeli" --version
           "$V/bin/pizeli" run --run-id "clean-install-$GITHUB_RUN_ID" -- true
 

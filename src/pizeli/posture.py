@@ -11,7 +11,7 @@ Attested-grade profile.
 
 A ``posture.isolation`` assertion is the DECLARED configuration the enforcer
 applied (Enforced: the enforcer set it). It becomes Attested-grade only when a
-``posture.adversarial`` proof (see :mod:`nazelo_trust.adversarial`) shows the
+``posture.adversarial`` proof (see :mod:`pizeli.adversarial`) shows the
 configuration actually holds, and an external witness anchors the run.
 """
 

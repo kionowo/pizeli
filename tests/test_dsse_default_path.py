@@ -16,12 +16,12 @@ from dataclasses import replace
 import pytest
 from click.testing import CliRunner
 
-from nazelo_trust.cli import main
-from nazelo_trust.run import TrustRun, dsse_path_for
+from pizeli.cli import main
+from pizeli.run import TrustRun, dsse_path_for
 
 
 def _litatoli():
-    return os.environ.get("NAZELO_TRUST_LITATOLI_BINARY") or shutil.which("litatoli")
+    return os.environ.get("PIZELI_LITATOLI_BINARY") or shutil.which("litatoli")
 
 
 pytestmark = pytest.mark.skipif(not _litatoli(), reason="litatoli binary not built")
@@ -33,7 +33,7 @@ class _Result:
 
 @pytest.fixture
 def signed(tmp_path, monkeypatch):
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         def __init__(self, **kw):

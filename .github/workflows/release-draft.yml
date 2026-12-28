@@ -2,7 +2,7 @@ name: Release draft
 
 # Tag-triggered. Drafts the GitHub release once the whole composition suite has
 # passed on the tagged commit — including its step that builds the four wheels
-# of the stack, installs nazelo-trust from them into a clean environment and
+# of the stack, installs pizeli from them into a clean environment and
 # seals a run with that install. Publishing the draft is a person's act.
 #
 # The release carries pizeli's wheel and sdist only. pimatika-nazelo's

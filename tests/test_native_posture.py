@@ -1,6 +1,6 @@
 import pytest
 
-from nazelo_trust.posture import capture_posture
+from pizeli.posture import capture_posture
 
 
 @pytest.mark.parametrize("backend", ["sandbox_macos_seatbelt", "sandbox_windows_appcontainer"])

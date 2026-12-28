@@ -2,7 +2,7 @@
 
 Found before launch: Isolate READY when `run` refused "backend not available"
 (doctor only imported nazelo); Seal READY with
-``NAZELO_TRUST_LITATOLI_BINARY=/usr/bin/false`` (it only checked the file
+``PIZELI_LITATOLI_BINARY=/usr/bin/false`` (it only checked the file
 existed); Egress judged from a list of tools rather than the question `run`
 asks; and a ``LITATOLI_SIGNING_KEY`` holding the key itself read as a missing
 path. And `run`'s own refusal blamed "its runtime tool is missing from PATH"
@@ -16,9 +16,9 @@ from dataclasses import replace
 
 import pytest
 
-import nazelo_trust.doctor as doctor
-from nazelo_trust.doctor import readiness, run_checks
-from nazelo_trust.run import TrustError, TrustRun
+import pizeli.doctor as doctor
+from pizeli.doctor import readiness, run_checks
+from pizeli.run import TrustError, TrustRun
 
 
 def _check(name):
@@ -27,13 +27,13 @@ def _check(name):
 
 def test_a_binary_that_is_not_litatoli_does_not_make_seal_ready(monkeypatch):
     false = shutil.which("false") or "/bin/false"
-    monkeypatch.setenv("NAZELO_TRUST_LITATOLI_BINARY", false)
+    monkeypatch.setenv("PIZELI_LITATOLI_BINARY", false)
     c = _check("litatoli binary")
     assert c.ok is False and "does not answer as litatoli" in c.detail
     assert readiness()["seal"][0] is False
 
 
-@pytest.mark.skipif(not os.environ.get("NAZELO_TRUST_LITATOLI_BINARY")
+@pytest.mark.skipif(not os.environ.get("PIZELI_LITATOLI_BINARY")
                     and not shutil.which("litatoli"), reason="litatoli not built")
 def test_the_real_binary_and_its_key_are_recognised():
     assert _check("litatoli binary").ok is True
@@ -73,7 +73,7 @@ def test_egress_asks_the_controller_what_run_asks_it(monkeypatch):
 
 def test_runs_refusal_says_why_the_backend_is_unavailable(monkeypatch, tmp_path):
     import nazelo.backends as backends
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Unavailable:
         def __init__(self, **kw):

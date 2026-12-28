@@ -211,7 +211,7 @@ def head_commitment(head: str) -> str:
     so content cannot leak to it whatever we do — and offering to publish content
     to a permanent, world-readable log would be irresponsible, not a feature. The
     customer's disclosure CHOICE lives where it is theirs to make: the OTLP export
-    to their own SIEM (`nazelo_trust.otlp`, three levels) and the customer-
+    to their own SIEM (`pizeli.otlp`, three levels) and the customer-
     controlled ledger (`HttpLedgerWitness`) they run themselves."""
     return "sha256:" + hashlib.sha256(head.encode()).hexdigest()
 

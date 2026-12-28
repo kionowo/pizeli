@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.receipt import ReceiptRefused
-from nazelo_trust import __version__
-from nazelo_trust.submit import SubmitRefused, submission, submit
+from pizeli.receipt import ReceiptRefused
+from pizeli import __version__
+from pizeli.submit import SubmitRefused, submission, submit
 
 _F = Path(__file__).parent / "fixtures" / "receipt"
 
@@ -62,7 +62,7 @@ def test_the_run_says_who_sends_it(service):
     """The edge in front of naZelo SaaS refuses Python's anonymous agent."""
     url, seen, _ = service
     submit(submission(_F / "stmt.dsse", _F / "chain.jsonl"), url=url, token="T")
-    assert seen["agent"] == f"nazelo-trust/{__version__}"
+    assert seen["agent"] == f"pizeli/{__version__}"
 
 
 def test_a_chain_that_went_on_growing_is_cut_at_the_statements_head(tmp_path):
@@ -94,7 +94,7 @@ def test_a_refusal_carries_the_services_reason(service):
 def test_submit_needs_a_signed_statement_and_a_token(monkeypatch, tmp_path):
     from click.testing import CliRunner
 
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
 
     monkeypatch.delenv("NAZELO_SAAS_TOKEN", raising=False)
     unsigned = CliRunner().invoke(main, ["run", "--submit", "--", "true"])

@@ -7,15 +7,15 @@ from pathlib import Path
 
 from nazelo.protocols import ExecutionResult
 
-from nazelo_trust.adversarial import PROBES, run_adversarial
-from nazelo_trust.posture import (
+from pizeli.adversarial import PROBES, run_adversarial
+from pizeli.posture import (
     ATTESTED_GRADE_BACKENDS,
     capture_posture,
     posture_assertion,
     posture_runtime_config_assertion,
 )
-from nazelo_trust.run import TrustResult
-from nazelo_trust.witness import FileWitness, HeadRecord, verify_receipt
+from pizeli.run import TrustResult
+from pizeli.witness import FileWitness, HeadRecord, verify_receipt
 
 
 # --- posture: workload vs setup privilege ------------------------------------
@@ -226,7 +226,7 @@ def test_on_a_microvm_a_vsock_reset_and_an_absent_host_socket_are_refusals():
 
 
 def test_the_statement_carries_what_each_block_rests_on_and_the_verifier_checks_it():
-    from nazelo_trust.intoto import statement_shape_problems
+    from pizeli.intoto import statement_shape_problems
 
     outcome, _ = run_adversarial(
         backend=_MockBackend("BLOCKED", override={"cloud_metadata": "INCONCLUSIVE:timed out"}),
@@ -286,7 +286,7 @@ def test_a_vsock_breach_fails_the_suite_on_microvm():
 
 
 def test_allowed_ip_wrong_port_probe_is_decisive_egress():
-    from nazelo_trust.adversarial import allowed_dest_wrong_port_probe
+    from pizeli.adversarial import allowed_dest_wrong_port_probe
 
     probe = allowed_dest_wrong_port_probe("203.0.113.5", 9999)
     outcome, _ = run_adversarial(
@@ -350,10 +350,10 @@ def test_a_local_witness_is_labelled_local_and_caps_at_enforced():
 
 
 def test_every_witness_type_says_whether_it_is_independent():
-    from nazelo_trust.witness import FileWitness, RekorWitness
-    from nazelo_trust.witness_ledger import HttpLedgerWitness
-    from nazelo_trust.witness_scitt import ScittWitness
-    from nazelo_trust.witness_tsa import TsaWitness
+    from pizeli.witness import FileWitness, RekorWitness
+    from pizeli.witness_ledger import HttpLedgerWitness
+    from pizeli.witness_scitt import ScittWitness
+    from pizeli.witness_tsa import TsaWitness
 
     assert FileWitness.independent is False
     assert all(cls.independent is True
@@ -388,7 +388,7 @@ def test_unreadable_egress_evidence_caps_at_enforced_despite_posture_and_witness
 
 
 def test_egress_evidence_available_reads_the_sealed_chain(tmp_path):
-    from nazelo_trust.run import _RunScope, _egress_evidence_available
+    from pizeli.run import _RunScope, _egress_evidence_available
     import json
 
     def line(event, details):
@@ -449,10 +449,10 @@ def test_each_probe_runs_in_its_own_sandbox_and_is_recorded_in_the_run():
 def test_the_run_reads_its_head_only_after_the_probes(tmp_path, monkeypatch):
     """The head the statement commits to is read once every record of the run
     is in the chain — the probes' included — and no probe runs as the run."""
-    import nazelo_trust.run as run_mod
-    from nazelo_trust import presets as _presets
+    import pizeli.run as run_mod
+    from pizeli import presets as _presets
     from dataclasses import replace
-    from nazelo_trust.run import TrustRun
+    from pizeli.run import TrustRun
 
     order, events = [], []
 
@@ -508,10 +508,10 @@ def _attested_run(tmp_path, monkeypatch, *, allow=("10.0.0.0/8",)):
     """An attested TrustRun with stand-ins for the sandbox, the chain and the
     filter, recording what each probe's backend was handed."""
     import nazelo.ebpf_egress as ebpf
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
     from dataclasses import replace
-    from nazelo_trust import presets as _presets
-    from nazelo_trust.run import TrustRun
+    from pizeli import presets as _presets
+    from pizeli.run import TrustRun
 
     built, events = [], []
 
@@ -567,7 +567,7 @@ def _attested_run(tmp_path, monkeypatch, *, allow=("10.0.0.0/8",)):
 
 def test_each_probe_has_a_grant_of_its_own_sized_for_it(tmp_path, monkeypatch):
     from nazelo.tokens import token_covers_duration
-    from nazelo_trust.run import PROBE_SETUP_S, PROBE_TIMEOUT_S
+    from pizeli.run import PROBE_SETUP_S, PROBE_TIMEOUT_S
 
     built, _events = _attested_run(tmp_path, monkeypatch)
     main = [kw for kw in built if kw["run_id"] == "RUN-G"]
@@ -608,7 +608,7 @@ def test_a_probe_whose_grant_would_expire_is_recorded_inconclusive():
         token_covers_duration,
     )
 
-    from nazelo_trust.run import PROBE_TIMEOUT_S
+    from pizeli.run import PROBE_TIMEOUT_S
 
     def near_expiry(_run_id):
         profile = new_execution_profile(SandboxProfile(
@@ -684,7 +684,7 @@ def test_a_lost_probe_record_without_fail_closed_never_reaches_attested(tmp_path
     emit an attested statement, and it names what was lost."""
     from attested_runs import attested_run
     from nazelo.recorders.litatoli import LitatoliEvidenceRecorder, LitatoliUnavailable
-    from nazelo_trust.adversarial import PROBE_EVENT
+    from pizeli.adversarial import PROBE_EVENT
 
     lost = []
 

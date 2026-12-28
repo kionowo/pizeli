@@ -1,6 +1,6 @@
 # PiZeLi — the integration contract
 
-**Version 0.1.1** (PiZeLi 0.1.1, over naZelo 0.1.0 and the 0.1.0 releases of
+**Version 0.1.2** (PiZeLi 0.1.2, over naZelo 0.1.1 and the releases of
 PimaTika and Litatoli). What follows is what the three of them guarantee
 together, what they need, and what they do not do. A run is sealed unless it
 asks not to be (`pizeli run --no-seal`): the permit is still verified and
@@ -31,7 +31,7 @@ changes the code.
 
 The job clones the three engines, builds the two Rust ones, generates the key
 sealing needs, re-signs the example manifests with it, and then demands the
-whole stack be present: `NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE=1` turns a
+whole stack be present: `PIZELI_REQUIRE_COMPOSITION_COVERAGE=1` turns a
 missing engine into a collection error rather than a quiet skip. It runs the
 suite, then the three shipped commands, and fails if `doctor` ever reports a
 capability blocked without naming what blocks it.
@@ -74,7 +74,7 @@ sudo env \
   examples/ci/run-deterministic.sh
 ```
 
-Driven in CI by `tests/test_ci_deterministic.py` (set `NAZELO_TRUST_REQUIRE_E2E=1` so a
+Driven in CI by `tests/test_ci_deterministic.py` (set `PIZELI_REQUIRE_E2E=1` so a
 privileged job fails instead of skipping). Full walk-through:
 [`docs/CONCLUSIVE-TEST.md`](CONCLUSIVE-TEST.md).
 

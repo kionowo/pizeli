@@ -8,8 +8,8 @@ dist/
 .pytest_cache/
 .venv/
 
-# NaZelo Trust run artifacts (evidence is written per-run, not committed)
-.nazelo-trust/
+# PiZeLi run artifacts (evidence is written per-run, not committed)
+.pizeli/
 .zpl-trust/
 .litatoli/
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.evidence import (
+from pizeli.evidence import (
     Assertion,
     CertificationSubject,
     ContractViolation,
@@ -22,14 +22,14 @@ from nazelo_trust.evidence import (
     WitnessStatus,
     validate,
 )
-from nazelo_trust.intoto import (
+from pizeli.intoto import (
     PREDICATE_RUNTIME_ENFORCEMENT,
     STATEMENT_TYPE,
     runtime_enforcement_statement,
     statement_binding,
     verify_runtime_enforcement,
 )
-from nazelo_trust.witness import FileWitness, HeadRecord
+from pizeli.witness import FileWitness, HeadRecord
 from proofs import passed_suite, proof_assertions
 from attested_runs import attested_run
 from witnesses import RemoteWitness
@@ -342,7 +342,7 @@ def test_verifier_rejects_attested_when_an_observation_is_unavailable():
     # Transversal rule, re-applied by a third party: the producer may not claim
     # 'attested' if any assertion admits its enforcer evidence was unreadable —
     # even with a valid external witness. The proof defends itself.
-    from nazelo_trust.evidence import OBSERVATION_UNAVAILABLE
+    from pizeli.evidence import OBSERVATION_UNAVAILABLE
 
     posture = validate(
         Assertion(
@@ -501,7 +501,7 @@ def test_a_probe_whose_record_was_not_sealed_cannot_carry_attested(tmp_path, mon
     — as written, or with its ceiling raised — never verifies as attested."""
     from types import SimpleNamespace
 
-    from nazelo_trust.intoto import PROBE_EVENT
+    from pizeli.intoto import PROBE_EVENT
 
     refused = []
 

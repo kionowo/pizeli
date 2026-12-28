@@ -18,7 +18,7 @@ COMPONENT_PACKAGES = ("pizeli", "nazelo", "pimatika", "pimatika-nazelo")
 #: Reported too when installed. An extension changes what the presets mean, so
 #: a report that named only the three engines would describe a different run
 #: from the one that happened.
-OPTIONAL_PACKAGES = ("nazelo-trust-critical", "nazelo-critical")
+OPTIONAL_PACKAGES = ("pizeli-critical", "nazelo-critical")
 
 
 def versions() -> dict:
@@ -47,7 +47,7 @@ def versions() -> dict:
 # and without egress needs only the Python packages + the litatoli binary.
 PREREQUISITES = {
     "python_pkg": ["nazelo", "pimatika", "yaml"],          # importable
-    "binaries": ["litatoli"],                            # on PATH / $NAZELO_TRUST_LITATOLI_BINARY
+    "binaries": ["litatoli"],                            # on PATH / $PIZELI_LITATOLI_BINARY
     "binaries_for_permit": ["pimatika-cli"],                # to sign a permit
     "ebpf_tools": ["bpftool", "tc", "clang", "nsenter"], # for egress enforcement
     "keys": ["LITATOLI signing.key", "LITATOLI ed25519.key"],

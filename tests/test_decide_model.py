@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.run import _drive_action_gate
+from pizeli.run import _drive_action_gate
 
 
 class _FakeRecorder:
@@ -80,7 +80,7 @@ def test_service_graph_narrows_egress_subset_safe(tmp_path, monkeypatch):
     ed = _KEY.parent / "example-ed25519.key"
     if ed.exists():
         monkeypatch.setenv("LITATOLI_ED25519_KEY_FILE", str(ed))
-    from nazelo_trust.run import _run_pimatika
+    from pizeli.run import _run_pimatika
 
     _, decisions, projected, _ = _run_pimatika(
         str(_FIX), run_id="SGN-TEST", evidence_log=tmp_path / "c.jsonl",
@@ -99,7 +99,7 @@ def test_service_graph_narrows_egress_subset_safe(tmp_path, monkeypatch):
 
 
 def test_a_graph_refusal_is_recorded_beside_pimatikas_verdict():
-    from nazelo_trust.run import EFFECTIVE_DECISION_EVENT, narrow_by_service_graph
+    from pizeli.run import EFFECTIVE_DECISION_EVENT, narrow_by_service_graph
 
     doc = {"workload_identity": {"service_name": "web"},
            "runtime_capabilities": {"service_graph": {"edges": [
@@ -122,10 +122,10 @@ def test_a_graph_refusal_is_recorded_beside_pimatikas_verdict():
 def test_the_run_seals_the_effective_refusal_in_its_chain(tmp_path, monkeypatch):
     """With auditing on, the run's chain — not only the returned decisions —
     holds the refusal, in this run, with the permit it was decided under."""
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
     from dataclasses import replace
-    from nazelo_trust import presets as _presets
-    from nazelo_trust.run import EFFECTIVE_DECISION_EVENT, TrustRun, narrow_by_service_graph
+    from pizeli import presets as _presets
+    from pizeli.run import EFFECTIVE_DECISION_EVENT, TrustRun, narrow_by_service_graph
 
     chain = []
 
@@ -194,7 +194,7 @@ def test_the_real_chain_holds_pimatikas_allow_and_the_effective_refusal(tmp_path
 
     from nazelo.recorders.litatoli import LitatoliEvidenceRecorder
 
-    from nazelo_trust.run import (
+    from pizeli.run import (
         EFFECTIVE_DECISION_EVENT,
         _resolve_litatoli_binary,
         _run_pimatika,
@@ -226,10 +226,10 @@ def test_an_effective_refusal_that_cannot_be_sealed_stops_the_run(tmp_path, monk
     later entry, the closing marker included. The run refuses before its
     sandbox exists: a chain whose only word on the target is PimaTika's ALLOW
     is not a sealed run."""
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
     from dataclasses import replace
-    from nazelo_trust import presets as _presets
-    from nazelo_trust.run import EFFECTIVE_DECISION_EVENT, TrustError, TrustRun, narrow_by_service_graph
+    from pizeli import presets as _presets
+    from pizeli.run import EFFECTIVE_DECISION_EVENT, TrustError, TrustRun, narrow_by_service_graph
 
     chain, executed = [], []
 

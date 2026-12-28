@@ -20,7 +20,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 source "$HERE/../_guard.sh"
 use_example_keys "$REPO"
-WS="${NAZELO_TRUST_WS:-$HERE/.run}"
+WS="${PIZELI_WS:-$HERE/.run}"
 # Beside the workspace, never in it: a chain the workload can write is refused.
 CHAIN="${WS%/}.evidence/chain.jsonl"
 RECEIPT="${HEAD_RECEIPT:-${WS%/}.head}"

@@ -42,7 +42,7 @@ DNS dependencies:
 
 Same three-brick guarantee, same pinned + head-verified chain, no network flake.
 It needs the same privileged runner (root + eBPF + keys) plus `pimatika-cli` to
-sign; the test skips cleanly when those are absent (and `NAZELO_TRUST_REQUIRE_E2E=1` turns
+sign; the test skips cleanly when those are absent (and `PIZELI_REQUIRE_E2E=1` turns
 that skip into a failure, for a dedicated privileged CI job).
 
 > **Head-receipt caveat.** The receipt records the trusted head separately from

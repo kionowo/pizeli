@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import pytest
 
-from nazelo_trust.run import _l7_policy_from_permit
+from pizeli.run import _l7_policy_from_permit
 
 CONTRACT = """
 intent_profile:
@@ -243,7 +243,7 @@ intent_profile:
         """The call site, so the intersection cannot be dropped upstream."""
         import inspect
 
-        from nazelo_trust import run as run_module
+        from pizeli import run as run_module
 
         source = inspect.getsource(run_module.TrustRun.run)
 
@@ -346,7 +346,7 @@ intent_profile:
         registered a class of its own."""
         from nazelo.data_classes import known_classes
 
-        from nazelo_trust.run import _known_data_classes
+        from pizeli.run import _known_data_classes
 
         assert _known_data_classes() == set(known_classes())
 
@@ -455,7 +455,7 @@ class TestHowATlsContractIsPoliced:
     def test_the_command_offers_both_and_defaults_to_terminate(self):
         from click.testing import CliRunner
 
-        from nazelo_trust.cli import main
+        from pizeli.cli import main
 
         out = CliRunner().invoke(main, ["run", "--help"]).output
         assert "--l7-tls [terminate|sni]" in out

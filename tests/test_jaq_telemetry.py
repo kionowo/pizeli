@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from nazelo_trust.run import _allowed_egress_from_chain, _RunScope
+from pizeli.run import _allowed_egress_from_chain, _RunScope
 
 _SCOPE = _RunScope(run_ids=frozenset({"RUN-1"}))
 

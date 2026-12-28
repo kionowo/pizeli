@@ -11,7 +11,7 @@ the script asserts on its own, this test reads back from its output:
 
 Same prerequisites as the deterministic E2E, plus the PimaTika Kubernetes
 export and network access the first time (numpy and onnxruntime are installed
-into the example's cache). Skips without them, unless NAZELO_TRUST_REQUIRE_E2E=1.
+into the example's cache). Skips without them, unless PIZELI_REQUIRE_E2E=1.
 """
 from __future__ import annotations
 
@@ -35,8 +35,8 @@ def test_the_obstacle_service_end_to_end():
         missing.append("pimatika-kubernetes")
     if missing:
         reason = "service demo prerequisites absent: " + ", ".join(missing)
-        if os.environ.get("NAZELO_TRUST_REQUIRE_E2E") == "1":
-            pytest.fail(reason + " (NAZELO_TRUST_REQUIRE_E2E=1)")
+        if os.environ.get("PIZELI_REQUIRE_E2E") == "1":
+            pytest.fail(reason + " (PIZELI_REQUIRE_E2E=1)")
         pytest.skip(reason)
 
     ws = _REPO / ".pytest-service-ws"
@@ -44,7 +44,7 @@ def test_the_obstacle_service_end_to_end():
         f"LITATOLI_KEY_FILE={_key_file()}",
         f"LITATOLI_ED25519_KEY_FILE={_ed_key_file()}",
         f"PIMATIKA_CLI={_pimatika_cli()}",
-        f"NAZELO_TRUST_WS={ws}",
+        f"PIZELI_WS={ws}",
         f"PATH={_litatoli_dir()}:{os.path.dirname(shutil.which('pizeli'))}:/usr/sbin:/usr/bin:/bin",
         "NAZELO_MOCK_LICENSE=trust",
         # naZelo honours the mock licence only under ENVIRONMENT=test.

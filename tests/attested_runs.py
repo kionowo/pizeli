@@ -10,7 +10,7 @@ def fake_chain(monkeypatch, *, head="blake3:h", on_verify=None):
     """Stand in for the chain a faked recorder never wrote: the run's anchor is
     found, and litatoli's verification of the chain holds with *head* as the
     run's last record. *on_verify*, when given, is called as it is checked."""
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
 
     def verify(*_a, **_k):
         if on_verify is not None:
@@ -39,9 +39,9 @@ def attested_run(tmp_path, monkeypatch, seal=lambda event, details: True, record
     from dataclasses import replace
 
     import nazelo.ebpf_egress as ebpf
-    import nazelo_trust.run as run_mod
-    from nazelo_trust import presets as _presets
-    from nazelo_trust.run import TrustRun
+    import pizeli.run as run_mod
+    from pizeli import presets as _presets
+    from pizeli.run import TrustRun
 
     class _Recorder:
         def __init__(self, **kw):

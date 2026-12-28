@@ -179,7 +179,7 @@ The canonical core is the invariant. Emitters, in order of maturity to target:
 3. **EAT** (RFC 9711) profile `nazelo-posture/v1` — posture as RATS claims, a
    **defined profile**, not ad-hoc claims. (RATS model: the value depends on the
    attester, its key protection and the verifier's policy — stated, not assumed.)
-   **Built (2026-08-18):** `nazelo_trust.eat` projects the statement into an
+   **Built (2026-08-18):** `pizeli.eat` projects the statement into an
    EAT-as-JWT (EdDSA, same key as the chain); `eat_nonce` is the sealed chain
    head, so the token points back at the authoritative evidence. Emitted by
    `run --eat`, checked by `verify --eat` (signature + claims match the

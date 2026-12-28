@@ -66,10 +66,10 @@ jobs:
 
       # Both repositories, side by side, which is the layout build-docs.sh
       # expects to find.
-      - name: Checkout nazelo-trust
+      - name: Checkout pizeli
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: family/nazelo-trust
+          path: family/pizeli
 
       - name: Checkout nazelo (it owns the site and the build script)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

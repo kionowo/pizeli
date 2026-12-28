@@ -1,6 +1,6 @@
-"""Reading a run back from what naZelo Trust produced (``receipt``).
+"""Reading a run back from what PiZeLi produced (``receipt``).
 
-The fixture is a real run — `nazelo-trust run --preset dev --intoto --sign` —
+The fixture is a real run — `pizeli run --preset dev --intoto --sign` —
 kept as it came out: its chain and the DSSE envelope over its statement. What a
 naZelo SaaS or an auditor reads from it must come from the chain, and every
 claim the statement makes beyond its facts must be refused.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.receipt import (
+from pizeli.receipt import (
     ReceiptRefused,
     run_facts,
     statement_of,
@@ -118,7 +118,7 @@ def test_reading_a_run_does_not_load_the_sandbox():
     import subprocess
     import sys
 
-    code = ("import sys, nazelo_trust.receipt; "
+    code = ("import sys, pizeli.receipt; "
             "bad = [m for m in sys.modules if m.split('.')[0] in ('nazelo', 'pimatika', "
             "'pimatika_nazelo', 'litatoli')]; print(bad)")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
@@ -255,8 +255,8 @@ def _probed_run(*, drop=None, probe_in_main=False, no_grant=False, main=(1, "san
                 not_started=(), setup_failed=(), unsealed=(), ceiling="enforced"):
     """A statement and its chain: the run's lifecycle, two adversarial probes
     each with its own, the probes' records in the run, and the filter grant."""
-    from nazelo_trust.adversarial import probe_run_id
-    from nazelo_trust.intoto import runtime_enforcement_statement
+    from pizeli.adversarial import probe_run_id
+    from pizeli.intoto import runtime_enforcement_statement
     from proofs import proof_assertions
 
     run = "RUN-P"
@@ -277,7 +277,7 @@ def _probed_run(*, drop=None, probe_in_main=False, no_grant=False, main=(1, "san
     add(run, "sandbox.exec", {"sandbox_id": "sb-main", "exit_code": 0,
                               "backend_name": main[1]})
     add(run, "sandbox.destroy", {"sandbox_id": "sb-main", "exit_code": 0})
-    from nazelo_trust.posture import probe_is_decisive
+    from pizeli.posture import probe_is_decisive
 
     claimed = []
     for i, (rid, name) in enumerate(probes):
@@ -376,7 +376,7 @@ def test_an_enforcement_claim_with_no_trace_of_the_enforcer_is_refused():
      "subject": [], "predicate": {"run_id": "r", "assertions": [{"assertion_type": 3}]}},
 ], ids=["predicate-string", "assertion-fields"])
 def test_a_malformed_statement_is_unreadable_not_an_error(payload):
-    from nazelo_trust.intoto import PREDICATE_RUNTIME_ENFORCEMENT
+    from pizeli.intoto import PREDICATE_RUNTIME_ENFORCEMENT
 
     payload["predicateType"] = PREDICATE_RUNTIME_ENFORCEMENT
     envelope = {"payloadType": "application/vnd.in-toto+json", "signatures": [],

@@ -53,7 +53,7 @@ the engines.
 
 ## 2. Litatoli — the sealing binary + keys
 
-Put the `litatoli` binary on `PATH` (or point `$NAZELO_TRUST_LITATOLI_BINARY` at it), then
+Put the `litatoli` binary on `PATH` (or point `$PIZELI_LITATOLI_BINARY` at it), then
 provision its two keys once:
 
 ```bash
@@ -109,12 +109,12 @@ absent. See [Getting started](GETTING-STARTED.md#5-have-the-run-sealed-by-a-thir
 
 Everything above runs the workload against nothing — the default policy is
 deny-all. To run it against a PLC, an HL7 listener, a FIX gateway or an
-ePassport chip, install **nazelo-trust-critical**. It is a naZelo Critical
+ePassport chip, install **pizeli-critical**. It is a naZelo Critical
 module: it is served from the licence-gated index `pypi.nazelo.dev`, not from
 PyPI, with the licence key from your purchase email:
 
 ```bash
-pip install --no-deps nazelo-critical nazelo-trust-critical \
+pip install --no-deps nazelo-critical pizeli-critical \
   --index-url "https://__token__:$NAZELO_LICENSE_KEY@pypi.nazelo.dev/"
 pizeli presets   # one preset per domain, plus a microVM variant
 ```
@@ -124,7 +124,7 @@ the highest version it finds anywhere, so a package published elsewhere under
 the same name could be installed in its place.
 
 **No new command.** Installing it adds its presets to the one you already use:
-the package registers them on the `nazelo_trust.presets` entry point, and
+the package registers them on the `pizeli.presets` entry point, and
 `pizeli` picks them up the next time it runs. Uninstall it and the four
 built-in presets (`native`, the default, `dev`, `ci` and `untrusted`) are what
 is left.

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from witnesses import FakeLedger
 
-from nazelo_trust.witness import HeadRecord, head_commitment
-from nazelo_trust.witness_ledger import (
+from pizeli.witness import HeadRecord, head_commitment
+from pizeli.witness_ledger import (
     HttpLedgerWitness,
     LedgerReceipt,
     verify_ledger_receipt,

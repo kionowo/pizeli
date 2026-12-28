@@ -16,8 +16,8 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.witness import HeadRecord
-from nazelo_trust.witness_tsa import (
+from pizeli.witness import HeadRecord
+from pizeli.witness_tsa import (
     TsaReceipt,
     TsaWitness,
     _build_request,
@@ -65,7 +65,7 @@ def test_the_stated_time_is_the_tsas_gen_time():
 
 
 def test_sha1_is_not_accepted():
-    from nazelo_trust.witness_tsa import _hash_for
+    from pizeli.witness_tsa import _hash_for
     with pytest.raises(ValueError):
         _hash_for("sha1")
 
@@ -147,12 +147,12 @@ def test_witness_sends_only_the_request_and_fits_the_run_pattern():
 
 
 @pytest.mark.skipif(
-    not os.environ.get("NAZELO_TRUST_TSA_URL"),
-    reason="live TSA test — set NAZELO_TRUST_TSA_URL (e.g. http://timestamp.digicert.com)",
+    not os.environ.get("PIZELI_TSA_URL"),
+    reason="live TSA test — set PIZELI_TSA_URL (e.g. http://timestamp.digicert.com)",
 )
 def test_live_tsa_roundtrip_verifies():
-    url = os.environ["NAZELO_TRUST_TSA_URL"]
-    head = "blake3:nazelo-trust-tsa-live-test"
+    url = os.environ["PIZELI_TSA_URL"]
+    head = "blake3:pizeli-tsa-live-test"
     r = TsaWitness(base_url=url).cosign(
         HeadRecord(log_id="l", sequence=0, head=head, run_id="live"))
     assert verify_tsa_receipt(r, expected_head=head)

@@ -22,7 +22,7 @@ _CHAIN = _REPO / "examples" / "conclusive" / "sample-chain.jsonl"
 
 def _litatoli():
     return (
-        os.environ.get("NAZELO_TRUST_LITATOLI_BINARY")
+        os.environ.get("PIZELI_LITATOLI_BINARY")
         or shutil.which("litatoli")
         or next((p for p in [
             "/workspace/_LITATOLI/litatoli/target/release/litatoli",

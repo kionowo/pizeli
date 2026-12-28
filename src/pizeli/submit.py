@@ -26,7 +26,7 @@ DEFAULT_URL = "https://api.nazelo.dev"
 #: refuses the anonymous ``Python-urllib/x.y`` an unnamed client sends, with a
 #: 403 that never reaches the service — so without this every run is refused
 #: before naZelo SaaS can seal it or say why.
-USER_AGENT = f"nazelo-trust/{__version__}"
+USER_AGENT = f"pizeli/{__version__}"
 
 
 class SubmitRefused(RuntimeError):

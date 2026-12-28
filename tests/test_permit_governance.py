@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from nazelo_trust.permit_governance import (
+from pizeli.permit_governance import (
     action_classes,
     action_rules,
     filesystem_caps,
@@ -25,7 +25,7 @@ from nazelo_trust.permit_governance import (
     service_graph_rules,
     service_graph_targets,
 )
-from nazelo_trust.run import (
+from pizeli.run import (
     _governance_denials_from_chain,
     _governance_enforced_assertion,
     _governance_scope,
@@ -188,7 +188,7 @@ def test_the_signed_v2_permit_projects_every_domain():
 def test_build_action_gate_from_the_permit_enforces_declared_classes():
     from cryptography.hazmat.primitives.asymmetric import ed25519
     from nazelo.action_gate import ActionDenied
-    from nazelo_trust.permit_governance import build_action_gate
+    from pizeli.permit_governance import build_action_gate
 
     b = _permit(action_contracts={"default_policy": "DENY", "allowed": [
         {"action_class": "tool.search", "hitl": False},
@@ -209,7 +209,7 @@ def test_build_action_gate_from_the_permit_enforces_declared_classes():
 
 
 def test_service_graph_egress_is_scoped_to_this_services_out_edges():
-    from nazelo_trust.permit_governance import service_graph_egress_targets, workload_service
+    from pizeli.permit_governance import service_graph_egress_targets, workload_service
     b = {"workload_identity": {"service_name": "web"},
          "runtime_capabilities": {"network_egress": {"default_policy": "DENY"},
                                   "service_graph": {"edges": [
@@ -228,8 +228,8 @@ import shutil
 
 import pytest
 
-import nazelo_trust.run as _run_mod
-from nazelo_trust import TrustRun
+import pizeli.run as _run_mod
+from pizeli import TrustRun
 
 _OK_WORKLOAD = {"ok": True, "reasons": [], "errors": [], "checks": [
     {"field": "code_digest", "path": "probe.sh", "declared": "blake3:" + "a" * 64,
@@ -273,7 +273,7 @@ def _stub_policy_engine(monkeypatch):
 def _capturing_backends(monkeypatch, captured):
     from dataclasses import replace
 
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         backend_name = "fake"
@@ -382,7 +382,7 @@ def _doc(edges, service="web"):
 
 
 def test_a_graph_naming_only_other_services_lets_this_one_reach_nothing():
-    from nazelo_trust.run import narrow_by_service_graph
+    from pizeli.run import narrow_by_service_graph
 
     intents, decisions = _intents("https://api.x", "https://analytics.x")
     kept = narrow_by_service_graph(
@@ -393,7 +393,7 @@ def test_a_graph_naming_only_other_services_lets_this_one_reach_nothing():
 
 
 def test_an_explicitly_empty_edge_list_lets_nothing_through():
-    from nazelo_trust.run import narrow_by_service_graph
+    from pizeli.run import narrow_by_service_graph
 
     intents, decisions = _intents("https://api.x")
     assert narrow_by_service_graph(_doc([]), intents, decisions) == []
@@ -401,7 +401,7 @@ def test_an_explicitly_empty_edge_list_lets_nothing_through():
 
 
 def test_this_services_own_out_edge_is_kept_and_nothing_else():
-    from nazelo_trust.run import narrow_by_service_graph
+    from pizeli.run import narrow_by_service_graph
 
     intents, decisions = _intents("https://api.x", "https://analytics.x")
     kept = narrow_by_service_graph(
@@ -411,7 +411,7 @@ def test_this_services_own_out_edge_is_kept_and_nothing_else():
 
 
 def test_without_a_graph_section_the_contracts_stand():
-    from nazelo_trust.run import narrow_by_service_graph
+    from pizeli.run import narrow_by_service_graph
 
     intents, decisions = _intents("https://api.x")
     doc = {"workload_identity": {"service_name": "web"}, "runtime_capabilities": {}}
@@ -421,8 +421,8 @@ def test_without_a_graph_section_the_contracts_stand():
 
 @pytest.mark.parametrize("section", [None, {}], ids=["null", "empty-mapping"])
 def test_a_declared_graph_with_no_edges_at_all_lets_nothing_through(section):
-    from nazelo_trust.permit_governance import governed_domains
-    from nazelo_trust.run import narrow_by_service_graph
+    from pizeli.permit_governance import governed_domains
+    from pizeli.run import narrow_by_service_graph
 
     doc = {"workload_identity": {"service_name": "web"},
            "runtime_capabilities": {"service_graph": section}}

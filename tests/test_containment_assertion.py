@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 
-from nazelo_trust.run import (
+from pizeli.run import (
     _containment_enforced_assertion,
     _overlay_transitions_from_chain,
     _RunScope,

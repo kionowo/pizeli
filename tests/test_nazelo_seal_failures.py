@@ -15,15 +15,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from nazelo_trust.run import TrustError, TrustRun
+from pizeli.run import TrustError, TrustRun
 
 
 def _litatoli():
-    return os.environ.get("NAZELO_TRUST_LITATOLI_BINARY") or shutil.which("litatoli")
+    return os.environ.get("PIZELI_LITATOLI_BINARY") or shutil.which("litatoli")
 
 
 def _backend(monkeypatch, result):
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         def __init__(self, **kw):

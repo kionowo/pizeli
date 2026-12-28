@@ -1,4 +1,4 @@
-"""Shared test configuration for nazelo-trust.
+"""Shared test configuration for pizeli.
 
 This package is the COMPOSITION of three engines, and most of what it asserts
 needs all three present: the naZelo sandbox (a Python package), the PimaTika
@@ -9,7 +9,7 @@ else they are absent, every test that needs one skips, and the run reports
 green while proving nothing about the composition — which is the thing this
 package IS.
 
-``NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE=1`` turns that silence into a hard
+``PIZELI_REQUIRE_COMPOSITION_COVERAGE=1`` turns that silence into a hard
 error at collection: where the coverage is expected, a missing engine is a
 broken environment, not an excuse to skip.
 
@@ -42,7 +42,7 @@ def litatoli_binary() -> str | None:
     contract.
     """
     return _first_existing(
-        os.environ.get("NAZELO_TRUST_LITATOLI_BINARY"),
+        os.environ.get("PIZELI_LITATOLI_BINARY"),
         shutil.which("litatoli"),
         "/workspace/_LITATOLI/litatoli/target/release/litatoli",
         "/workspace/_LITATOLI/litatoli/target/debug/litatoli",
@@ -94,7 +94,7 @@ if EXAMPLE_SIGNING_KEY.exists():
 # spawns — gets a state directory of its own.
 import tempfile as _tempfile
 
-os.environ["NAZELO_TRUST_STATE_DIR"] = _tempfile.mkdtemp(prefix="nazelo-trust-state-")
+os.environ["PIZELI_STATE_DIR"] = _tempfile.mkdtemp(prefix="pizeli-state-")
 
 
 def signing_key() -> str | None:
@@ -105,18 +105,18 @@ def signing_key() -> str | None:
 
 
 _MISSING = {
-    "the Litatoli binary (NAZELO_TRUST_LITATOLI_BINARY)": litatoli_binary,
+    "the Litatoli binary (PIZELI_LITATOLI_BINARY)": litatoli_binary,
     "the PimaTika CLI (PIMATIKA_CLI)": pimatika_cli,
     # The signing key is not in here: it is committed beside the examples, so a
     # machine cannot be missing it. It is listed only if the files are gone.
     "the published example signing key (examples/conclusive/keys)": signing_key,
 }
 
-if os.environ.get("NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE") == "1":
+if os.environ.get("PIZELI_REQUIRE_COMPOSITION_COVERAGE") == "1":
     absent = [name for name, resolve in _MISSING.items() if resolve() is None]
     if absent:
         raise RuntimeError(
-            "NAZELO_TRUST_REQUIRE_COMPOSITION_COVERAGE=1 demands the whole "
+            "PIZELI_REQUIRE_COMPOSITION_COVERAGE=1 demands the whole "
             "stack run here, and these are missing: " + "; ".join(absent) + ". "
             "Build the sibling engines and generate a key, or unset the "
             "variable to accept a run that proves the composition nothing."

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from nazelo_trust.run import TrustResult
+from pizeli.run import TrustResult
 
 
 def _result(**over):

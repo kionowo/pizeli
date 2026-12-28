@@ -32,7 +32,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 source "$HERE/../_guard.sh"
 use_example_keys "$REPO"
-WS="${NAZELO_TRUST_WS:-$HERE/.run}"
+WS="${PIZELI_WS:-$HERE/.run}"
 PIMATIKA_CLI="${PIMATIKA_CLI:-pimatika-cli}"
 # The interpreter the service runs on, by absolute path. The sandbox has its
 # own PATH, and mounts /usr and /usr/local but no virtualenv, so this is the

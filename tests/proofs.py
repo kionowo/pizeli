@@ -4,8 +4,8 @@ adversarial suite, each probe under its own correlated run, the
 
 from __future__ import annotations
 
-from nazelo_trust.adversarial import probe_run_id
-from nazelo_trust.evidence import (
+from pizeli.adversarial import probe_run_id
+from pizeli.evidence import (
     Assertion,
     EnforcementStatus,
     ObservationMode,

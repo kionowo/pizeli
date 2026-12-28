@@ -13,8 +13,8 @@ from dataclasses import replace
 import pytest
 from click.testing import CliRunner
 
-from nazelo_trust.cli import main
-from nazelo_trust.run import TrustError, TrustRun
+from pizeli.cli import main
+from pizeli.run import TrustError, TrustRun
 
 _DIGEST = "blake3:" + "aa" * 32
 
@@ -27,7 +27,7 @@ class _Result:
 
 
 def _backend(monkeypatch, *, exit_code=0, raises=None, ran=None):
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         def __init__(self, **kw):

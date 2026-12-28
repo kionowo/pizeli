@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.intoto import verify_runtime_enforcement
-from nazelo_trust.run import (
+from pizeli.intoto import verify_runtime_enforcement
+from pizeli.run import (
     TrustResult,
     TrustRun,
     TrustError,
@@ -80,7 +80,7 @@ def test_intoto_is_fail_closed_without_an_artifact_digest(tmp_path):
 
 
 def test_sign_is_fail_closed_without_a_signer(tmp_path, monkeypatch):
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
     monkeypatch.setattr(run_mod, "_resolve_litatoli_binary", lambda _b: None)
     cfg = TrustRun(intoto_out=tmp_path / "att.json", artifact_digest="blake3:aaa",
                    sign_intoto=True)
@@ -91,7 +91,7 @@ def test_sign_is_fail_closed_without_a_signer(tmp_path, monkeypatch):
 
 def test_sign_without_intoto_is_a_usage_error():
     from click.testing import CliRunner
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
     res = CliRunner().invoke(main, ["run", "--sign", "--", "true"])
     assert res.exit_code != 0
     assert "nothing to sign" in res.output

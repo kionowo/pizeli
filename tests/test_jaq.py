@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from nazelo_trust.jaq import (
+from pizeli.jaq import (
     DriftBaseline,
     JaqController,
     reduced_rules,

@@ -75,7 +75,7 @@ jobs:
           values = {
               'NAZELO_NATIVE_ENGINE_ROOT': str(Path('.engines/nazelo').resolve()),
               'PIMATIKA_CLI': str(Path('.engines/pimatika/target/release/pimatika-cli' + suffix).resolve()),
-              'NAZELO_TRUST_LITATOLI_BINARY': str(Path('.engines/litatoli/target/release/litatoli' + suffix).resolve()),
+              'PIZELI_LITATOLI_BINARY': str(Path('.engines/litatoli/target/release/litatoli' + suffix).resolve()),
           }
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
               for key, value in values.items():

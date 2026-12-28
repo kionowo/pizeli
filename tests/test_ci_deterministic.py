@@ -29,7 +29,7 @@ def _first_existing(*paths):
 
 def _litatoli_dir():
     b = _first_existing(
-        os.environ.get("NAZELO_TRUST_LITATOLI_BINARY"),
+        os.environ.get("PIZELI_LITATOLI_BINARY"),
         shutil.which("litatoli"),
         "/workspace/_LITATOLI/litatoli/target/release/litatoli",
     )
@@ -121,10 +121,10 @@ def test_deterministic_local_e2e():
     missing = _missing_prereqs()
     if missing:
         reason = "privileged E2E prerequisites absent: " + ", ".join(missing)
-        # A dedicated privileged CI job sets NAZELO_TRUST_REQUIRE_E2E=1 so a mis-configured
+        # A dedicated privileged CI job sets PIZELI_REQUIRE_E2E=1 so a mis-configured
         # runner FAILS here instead of going green on a silent skip.
-        if os.environ.get("NAZELO_TRUST_REQUIRE_E2E") == "1":
-            pytest.fail(reason + " (NAZELO_TRUST_REQUIRE_E2E=1)")
+        if os.environ.get("PIZELI_REQUIRE_E2E") == "1":
+            pytest.fail(reason + " (PIZELI_REQUIRE_E2E=1)")
         pytest.skip(reason)
 
     lit_dir = _litatoli_dir()
@@ -135,13 +135,13 @@ def test_deterministic_local_e2e():
         f"LITATOLI_KEY_FILE={_key_file()}",
         f"LITATOLI_ED25519_KEY_FILE={_ed_key_file()}",
         f"PIMATIKA_CLI={_pimatika_cli()}",
-        f"NAZELO_TRUST_WS={ws}",
+        f"PIZELI_WS={ws}",
         "RUN_ID=CI-DETERMINISTIC",
         f"PATH={lit_dir}:{os.path.dirname(shutil.which('pizeli'))}:/usr/sbin:/usr/bin:/bin",
         # `sudo` clears the environment, so the development licence has to be
         # named here explicitly. This is also the shape a real deployment
         # takes: under sudo the token is found through SUDO_USER's home or
-        # /etc/nazelo-trust, never through $HOME.
+        # /etc/pizeli, never through $HOME.
         "NAZELO_MOCK_LICENSE=trust",
         # naZelo honours the mock licence only under ENVIRONMENT=test.
         "ENVIRONMENT=test",

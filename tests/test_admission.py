@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import pytest
 
-from nazelo_trust.admission import admission_assertion, load_approved_certs
-from nazelo_trust.evidence import CertificationSubject, admits
+from pizeli.admission import admission_assertion, load_approved_certs
+from pizeli.evidence import CertificationSubject, admits
 
 
 def _write(tmp_path, lines):
@@ -72,7 +72,7 @@ def _fake_backends(monkeypatch, executed):
     """Every preset gets a backend that records whether it ran."""
     from dataclasses import replace
 
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Backend:
         backend_name = "fake"
@@ -94,7 +94,7 @@ def _fake_backends(monkeypatch, executed):
 
 
 def test_an_empty_store_refuses_the_run_and_nothing_executes(tmp_path, monkeypatch):
-    from nazelo_trust import TrustError, TrustRun
+    from pizeli import TrustError, TrustRun
 
     executed = []
     _fake_backends(monkeypatch, executed)
@@ -111,7 +111,7 @@ def test_an_empty_store_refuses_the_run_and_nothing_executes(tmp_path, monkeypat
 def test_an_empty_approved_certs_file_on_the_command_line_refuses(tmp_path, monkeypatch):
     from click.testing import CliRunner
 
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
 
     executed = []
     _fake_backends(monkeypatch, executed)
@@ -126,12 +126,12 @@ def test_an_empty_approved_certs_file_on_the_command_line_refuses(tmp_path, monk
 
 
 def test_no_store_means_no_gate(tmp_path, monkeypatch):
-    from nazelo_trust import TrustRun
+    from pizeli import TrustRun
 
     ran = []
     from dataclasses import replace
 
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
 
     class _Ok:
         backend_name = "fake"

@@ -43,7 +43,7 @@ def _import_ok(module: str):
 
 def _litatoli_binary():
     return (
-        os.environ.get("NAZELO_TRUST_LITATOLI_BINARY")
+        os.environ.get("PIZELI_LITATOLI_BINARY")
         or os.environ.get("LITATOLI_BINARY")
         or shutil.which("litatoli")
     )
@@ -82,11 +82,11 @@ def _run(argv, timeout=15):
 
 def _litatoli_check(binary):
     """Whether *binary* is litatoli, by running it. Existing is not enough:
-    ``NAZELO_TRUST_LITATOLI_BINARY=/usr/bin/false`` passed, and some ``false``
+    ``PIZELI_LITATOLI_BINARY=/usr/bin/false`` passed, and some ``false``
     builds even answer ``--version``. litatoli's help names ``verify-chain``,
     the subcommand every run depends on."""
     if not binary:
-        return False, "not on PATH / $NAZELO_TRUST_LITATOLI_BINARY — nothing seals"
+        return False, "not on PATH / $PIZELI_LITATOLI_BINARY — nothing seals"
     rc, out, err = _run([binary, "--help"])
     if rc == 0 and "verify-chain" in out:
         return True, binary

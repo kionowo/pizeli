@@ -75,27 +75,27 @@ from nazelo.tokens import issue_token, new_execution_profile
 from . import presets
 
 #: Overrides where PiZeLi keeps its per-user state (the default chains).
-STATE_DIR_ENV = "NAZELO_TRUST_STATE_DIR"
+STATE_DIR_ENV = "PIZELI_STATE_DIR"
 
 
 def state_dir() -> Path:
     """Where PiZeLi keeps what belongs to the user and not to a project.
 
-    ``$NAZELO_TRUST_STATE_DIR``, else ``$XDG_STATE_HOME/nazelo-trust``, else
-    ``~/.local/state/nazelo-trust``. Never the workspace: that is the one
+    ``$PIZELI_STATE_DIR``, else ``$XDG_STATE_HOME/pizeli``, else
+    ``~/.local/state/pizeli``. Never the workspace: that is the one
     directory every preset hands the workload."""
     explicit = os.environ.get(STATE_DIR_ENV)
     if explicit:
         return Path(explicit).expanduser()
     xdg = os.environ.get("XDG_STATE_HOME")
     base = Path(xdg).expanduser() if xdg else Path.home() / ".local" / "state"
-    return base / "nazelo-trust"
+    return base / "pizeli"
 
 
 def default_evidence_log(workspace: Path) -> Path:
     """The chain a run in *workspace* seals into when none is named.
 
-    It used to be ``.nazelo-trust/evidence/chain.jsonl`` INSIDE the workspace,
+    It used to be ``.pizeli/evidence/chain.jsonl`` INSIDE the workspace,
     which ``dev`` and ``ci`` mount read-write: a workload ran ``rm`` on it, the
     chain restarted at seq 1 without the records written before the command
     started (the profile, the PimaTika decisions, the workload check), and the
@@ -410,13 +410,13 @@ class TrustResult:
 def _resolve_litatoli_binary(explicit: Optional[str]) -> Optional[str]:
     """Find the ``litatoli`` binary — the thing that seals and signs the chain.
 
-    explicit arg > ``NAZELO_TRUST_LITATOLI_BINARY`` env > ``LITATOLI_BINARY`` env > PATH.
+    explicit arg > ``PIZELI_LITATOLI_BINARY`` env > ``LITATOLI_BINARY`` env > PATH.
     Returns ``None`` when nothing is found; the caller decides whether that is
     fatal (it is, by default — see ``fail_closed``).
     """
     return (
         explicit
-        or os.environ.get("NAZELO_TRUST_LITATOLI_BINARY")
+        or os.environ.get("PIZELI_LITATOLI_BINARY")
         or os.environ.get("LITATOLI_BINARY")
         or shutil.which("litatoli")
     )
@@ -503,7 +503,7 @@ class TrustRun:
     # posture, and hand the sealed head to an external witness. Missing either
     # (or a non-MicroVM backend) caps the run at `enforced` — fail-closed.
     attest: bool = False
-    witness: Optional[object] = None   # a nazelo_trust.witness.Witness
+    witness: Optional[object] = None   # a pizeli.witness.Witness
     # The key the witness's receipt is checked against before the run claims
     # the anchor (PEM, or hex for a FileWitness). Without it, the key the
     # witness presents: a Rekor log's publicKey endpoint, the key a registry
@@ -529,7 +529,7 @@ class TrustRun:
     # feeds live allowed-egress telemetry (eBPF counters), and `jaq_reconfigure(
     # overlay_or_None)` atomically re-attaches the eBPF allow-list to permit∩Overlay.
     jaq: bool = False
-    jaq_baseline: Optional[object] = None            # nazelo_trust.jaq.DriftBaseline
+    jaq_baseline: Optional[object] = None            # pizeli.jaq.DriftBaseline
     jaq_telemetry: Optional[object] = None           # Callable[[JaqController], None]
     jaq_reconfigure: Optional[object] = None         # Callable[[Optional[dict]], None]
     # L7 in-sandbox: interpose the stream proxy under a bypass lock, enforcing the
@@ -687,7 +687,7 @@ class TrustRun:
                     ({"egress"} if extra_rules else set()) | gov_caps),
                 network_rules=tuple(extra_rules),
                 ttl_seconds=self.timeout + 60,
-                owner="nazelo-trust",
+                owner="pizeli",
             ))
         except Exception as exc:  # noqa: BLE001 — a preset refuses in its own words
             raise TrustError(
@@ -1410,7 +1410,7 @@ def _build_run_assertions(*, run_id, artifact_digest, egress_governed, permit_di
 class _RunScope:
     """Which entries of a chain belong to ONE run.
 
-    The default chain (``.nazelo-trust/evidence/chain.jsonl``) is shared by
+    The default chain (``.pizeli/evidence/chain.jsonl``) is shared by
     every run in a directory, so a scan that read it whole lifted another run's
     blocks, decisions and denials into this run's attestation. An entry is this
     run's when its signed ``payload.run_id`` is one of ``run_ids``, and it was
@@ -2295,7 +2295,7 @@ def _sign_intoto(statement_path: Path, binary: Optional[str]) -> Path:
     if not bin_path:
         raise TrustError(
             "--sign needs the litatoli binary to DSSE-sign the attestation, but it "
-            "was not found (PATH / $NAZELO_TRUST_LITATOLI_BINARY)."
+            "was not found (PATH / $PIZELI_LITATOLI_BINARY)."
         )
     dsse = dsse_path_for(statement_path)
     proc = subprocess.run(
@@ -2583,7 +2583,7 @@ def _run_pimatika(permit_path, run_id, evidence_log, signing_key_hex, probes, au
         ) from exc
 
     doc = yaml.safe_load(permit_yaml) or {}
-    workload = (doc.get("workload_identity") or {}).get("service_name", "nazelo-trust")
+    workload = (doc.get("workload_identity") or {}).get("service_name", "pizeli")
     contracts = (doc.get("intent_profile") or {}).get("usage_contracts") or []
 
     # Intents = the permit's own declared contracts (expected ALLOW) + any probes

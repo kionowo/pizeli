@@ -12,8 +12,8 @@ from dataclasses import replace
 import pytest
 from click.testing import CliRunner
 
-from nazelo_trust.cli import main
-from nazelo_trust.run import TrustError, TrustRun
+from pizeli.cli import main
+from pizeli.run import TrustError, TrustRun
 
 
 class _Result:
@@ -22,7 +22,7 @@ class _Result:
 
 @pytest.fixture(autouse=True)
 def ran(monkeypatch):
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
     commands = []
 
     class _Backend:

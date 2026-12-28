@@ -12,10 +12,10 @@ proprietary, so a hard dependency would make `pip install pizeli` require
 a paid package.
 
 **An extension is found, not launched.** It declares an entry point in the
-`nazelo_trust.presets` group and this module loads it on first lookup. That is
+`pizeli.presets` group and this module loads it on first lookup. That is
 what removed the extension's own console script: it existed only to guarantee
 its import happened before the command parsed `--preset`, which made
-`nazelo-trust-critical` a second command doing the same job as the first under
+`pizeli-critical` a second command doing the same job as the first under
 a longer name. Installing the extension now adds its presets to `pizeli`.
 
 Registration is explicit and one-way. A name is claimed once; re-registering it
@@ -38,7 +38,7 @@ from nazelo.tokens import SandboxProfile, TrustLevel
 
 #: Named in the refusal when a preset is unknown here. A user who asks for
 #: `modbus` has not made a typo — they are missing a package.
-CRITICAL_EXTENSION = "nazelo-trust-critical"
+CRITICAL_EXTENSION = "pizeli-critical"
 
 
 @dataclass(frozen=True)
@@ -86,7 +86,7 @@ def register(preset: RunPreset) -> None:
     if existing is not None:
         raise ValueError(
             f"preset {preset.name!r} is already registered by "
-            f"{existing.provided_by or 'nazelo-trust'}; a preset name means one "
+            f"{existing.provided_by or 'pizeli'}; a preset name means one "
             "thing, so it is claimed once and never replaced."
         )
     _REGISTRY[preset.name] = preset
@@ -96,7 +96,7 @@ def register(preset: RunPreset) -> None:
 _DISCOVERED = False
 
 #: The entry-point group an extension declares itself in.
-ENTRY_POINT_GROUP = "nazelo_trust.presets"
+ENTRY_POINT_GROUP = "pizeli.presets"
 
 
 def discover() -> None:

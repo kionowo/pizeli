@@ -1,7 +1,7 @@
 """The committed examples are loadable by whoever clones the repository.
 
 The enforcer verifies a permit's keyed-BLAKE3 MAC before it will load it, so a permit
-signed with a key only we hold cannot be run by anyone else: `nazelo-trust run
+signed with a key only we hold cannot be run by anyone else: `pizeli run
 --permit examples/conclusive/permit.signed.yaml` answered *"PimaTika refused the permit
 (bad signature, or no signing key)"*, which reads like a broken product and was
 a missing file. The key is now committed beside the permits and documented as

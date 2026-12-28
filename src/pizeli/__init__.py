@@ -1,8 +1,27 @@
-"""PiZeLi public Python API.
+"""PiZeLi — run critical software through the trust stack, get proof.
 
-The historic nazelo_trust implementation namespace remains stable for consumers
-of evidence receipts and third-party preset extensions. Both names refer to
-the same objects, not to independent copies of the implementation.
+The three engines, built to work together, wired and sealed by default:
+
+    naZelo (execution) · PimaTika (policy) · Litatoli (evidence)
+
+One command, one ``run_id``, one signed evidence chain.
+
+    from pizeli import TrustRun
+    result = TrustRun(preset="dev").run("pytest -q")
+    print(result.run_id, result.ok, result.evidence_log)
 """
-from nazelo_trust import __all__, __version__
-from nazelo_trust import __getattr__
+from __future__ import annotations
+
+__all__ = ["TrustError", "TrustResult", "TrustRun", "WitnessError"]
+__version__ = "0.1.2"
+
+
+def __getattr__(name: str):
+    # Lazy, so `import pizeli.receipt` does not pull in the sandbox: a
+    # service that only READS what a run produced (naZelo SaaS) installs this
+    # package without nazelo and imports that one module.
+    if name in __all__:
+        from . import run
+
+        return getattr(run, name)
+    raise AttributeError(f"module 'pizeli' has no attribute {name!r}")

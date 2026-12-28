@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from nazelo_trust.evidence import (
+from pizeli.evidence import (
     Assertion,
     AssuranceClass,
     CertificationSubject,

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from nazelo_trust import TrustRun
+from pizeli import TrustRun
 
 pytestmark = pytest.mark.skipif(platform.system() not in {"Darwin", "Windows"},
                                 reason="requires native macOS or Windows")
@@ -60,7 +60,7 @@ def test_native_trust_verified_permit_and_optional_seal(tmp_path, sealed):
                 "--denied", str(denied), "--port", port] if host == "Windows" else
                [str(worker), str(output_directory), str(denied), str(library), port])
     chain = tmp_path / "evidence" / "chain.jsonl"
-    options = ({"evidence_log": chain, "litatoli_binary": os.environ["NAZELO_TRUST_LITATOLI_BINARY"]}
+    options = ({"evidence_log": chain, "litatoli_binary": os.environ["PIZELI_LITATOLI_BINARY"]}
                if sealed else {})
     try:
         result = TrustRun(

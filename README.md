@@ -1,7 +1,5 @@
 # PiZeLi Trust Bundle
 
-Formerly published as naZelo Trust (`nazelo-trust` 0.1.0). See the [migration section](docs/RELEASE-NOTES-0.1.1.md#migration).
-
 **Run critical software through the trust stack, get proof.**
 
 PiZeLi runs your command in an isolated sandbox, decides what it may send
@@ -53,7 +51,7 @@ pip install pizeli        # Python 3.12–3.14
 Or from release wheels, without an index for the stack's own packages — see
 [INSTALL.md](docs/INSTALL.md).
 
-It needs the `litatoli` binary on `PATH` (or `$NAZELO_TRUST_LITATOLI_BINARY`) to
+It needs the `litatoli` binary on `PATH` (or `$PIZELI_LITATOLI_BINARY`) to
 seal — that binary is what signs the chain. **`pizeli doctor`** checks the
 whole stack and reports which capabilities are READY (isolate → seal → egress →
 three bricks) and what is missing; it exits non-zero until the three-brick path
@@ -78,7 +76,7 @@ whose evidence could not be sealed is reported as `NOT SEALED` and exits 3,
 never as a green pass, and no attestation is written for it.
 
 The chain is kept out of the command's reach, in your state directory
-(`~/.local/state/nazelo-trust/evidence/…`, one per workspace); a chain the
+(`~/.local/state/pizeli/evidence/…`, one per workspace); a chain the
 command could write — in the workspace, or under a path it is granted — is
 refused before anything runs.
 
@@ -91,7 +89,7 @@ with a semantic reason), then verify the chain offline, follow
 `pizeli presets` lists what your install can run with. The default preset is native: TrustLevel LOCAL with read-only workspace and no network capability. dev and ci explicitly grant a read-write workspace; untrusted uses gVisor with a read-only workspace. A preset is usable only when naZelo runtime probes confirm enforcement on this host. The native name does not imply a Windows or macOS backend is installed; doctor is the source of truth. No preset speaks to anything unless an explicit permit or allow rule grants egress.
 
 To run against a simulated peer for a critical domain — a PLC, an HL7 listener,
-a FIX gateway, an ePassport chip — install **nazelo-trust-critical**, a naZelo
+a FIX gateway, an ePassport chip — install **pizeli-critical**, a naZelo
 Critical module served with its licence from `pypi.nazelo.dev` (see
 [INSTALL.md](docs/INSTALL.md)). It registers one preset per domain, plus a microVM variant of each, on the command
 you already use: no second command, nothing to learn. Ask for one of its

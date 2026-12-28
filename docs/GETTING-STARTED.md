@@ -15,7 +15,7 @@ pizeli doctor             # → Isolate READY
 ```
 
 For sealing you also need the `litatoli` binary on `PATH` (or point
-`$NAZELO_TRUST_LITATOLI_BINARY` at it) and its keys:
+`$PIZELI_LITATOLI_BINARY` at it) and its keys:
 
 ```bash
 litatoli keygen                 # writes ~/.config/litatoli/{signing.key,ed25519.key}
@@ -42,8 +42,8 @@ or cannot enforce a requested control, Trust refuses the run. If the command
 passes but the evidence cannot be sealed, PiZeLi reports `NOT SEALED` and exits 3 — never a green pass.
 
 **Where the chain is.** Out of the command's reach: one chain per workspace in
-your state directory, `~/.local/state/nazelo-trust/evidence/<workspace>-<hash>/chain.jsonl`
-(`$XDG_STATE_HOME` and `$NAZELO_TRUST_STATE_DIR` move it). The run prints the
+your state directory, `~/.local/state/pizeli/evidence/<workspace>-<hash>/chain.jsonl`
+(`$XDG_STATE_HOME` and `$PIZELI_STATE_DIR` move it). The run prints the
 path. `--evidence-log` puts it elsewhere, but never in the workspace or under a
 path the command may write: the command could delete or rewrite its own record,
 so that is refused before anything runs. A run is sealed only if, at its end,

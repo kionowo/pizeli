@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import json
 
-from nazelo_trust.evidence import AssuranceClass, WitnessStatus, derive_assurance_class
-from nazelo_trust.run import _l7_decisions_from_chain, _l7_enforced_assertion, _RunScope
+from pizeli.evidence import AssuranceClass, WitnessStatus, derive_assurance_class
+from pizeli.run import _l7_decisions_from_chain, _l7_enforced_assertion, _RunScope
 
 
 def _decision(host="api", action="allow", observation="complete",

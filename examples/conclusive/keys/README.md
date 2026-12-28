@@ -6,7 +6,7 @@ everybody who clones it has them. **They prove nothing about who signed a permit
 They are here because of what the enforcer does: before PimaTika will load a
 permit it verifies the permit's keyed-BLAKE3 MAC, and that needs the shared signing
 key. Signing the examples with a key only we hold therefore made every example
-unrunnable for everybody else — `nazelo-trust run --permit permit.signed.yaml`
+unrunnable for everybody else — `pizeli run --permit permit.signed.yaml`
 answered *"PimaTika refused the permit (bad signature, or no signing key)"*, which
 reads like a broken product and was a missing file. An example nobody can run
 is not an example.

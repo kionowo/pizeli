@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from nazelo_trust.run import _parse_allow_rules, default_evidence_log, dsse_path_for
+from pizeli.run import _parse_allow_rules, default_evidence_log, dsse_path_for
 
 _DOCS = Path(__file__).resolve().parent.parent / "docs"
 _GUIDE = (_DOCS / "GETTING-STARTED.md").read_text(encoding="utf-8")
@@ -39,13 +39,13 @@ def test_a_port_rule_is_still_what_the_guide_says_it_is():
 
 
 def test_the_documented_chain_location_is_the_default(tmp_path, monkeypatch):
-    monkeypatch.delenv("NAZELO_TRUST_STATE_DIR", raising=False)
+    monkeypatch.delenv("PIZELI_STATE_DIR", raising=False)
     monkeypatch.delenv("XDG_STATE_HOME", raising=False)
     monkeypatch.setenv("HOME", str(tmp_path))
     log = default_evidence_log(tmp_path / "proj")
-    assert str(log).startswith(str(tmp_path / ".local/state/nazelo-trust/evidence/proj-"))
-    assert "~/.local/state/nazelo-trust/evidence/" in _GUIDE
-    assert ".nazelo-trust/evidence" not in _GUIDE + _README
+    assert str(log).startswith(str(tmp_path / ".local/state/pizeli/evidence/proj-"))
+    assert "~/.local/state/pizeli/evidence/" in _GUIDE
+    assert ".pizeli/evidence" not in _GUIDE + _README
 
 
 def test_the_documented_envelope_name_is_the_one_sign_writes():

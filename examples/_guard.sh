@@ -21,16 +21,16 @@ use_example_keys() {
   fi
 }
 
-# Refuse an empty or dangerous NAZELO_TRUST_WS before we `rm -rf` it.
+# Refuse an empty or dangerous PIZELI_WS before we `rm -rf` it.
 validate_ws() {
   local ws="$1" repo="$2"
   case "$ws" in
     ""|"/"|"/root"|"/home"|"$HOME"|"/usr"|"/etc"|"/var"|"/workspace")
-      echo "refusing unsafe NAZELO_TRUST_WS='$ws'" >&2; exit 2;;
+      echo "refusing unsafe PIZELI_WS='$ws'" >&2; exit 2;;
   esac
-  [[ "$ws" = /* ]] || { echo "NAZELO_TRUST_WS must be an absolute path: '$ws'" >&2; exit 2; }
+  [[ "$ws" = /* ]] || { echo "PIZELI_WS must be an absolute path: '$ws'" >&2; exit 2; }
   case "$ws" in
-    "$repo"|"$repo"/) echo "refusing NAZELO_TRUST_WS = the repository root" >&2; exit 2;;
+    "$repo"|"$repo"/) echo "refusing PIZELI_WS = the repository root" >&2; exit 2;;
   esac
 }
 

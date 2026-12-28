@@ -1,6 +1,6 @@
-"""Tests for the naZelo Trust harness.
+"""Tests for the PiZeLi harness.
 
-The wiring tests inject a fake naZelo backend, so they prove naZelo Trust hands the
+The wiring tests inject a fake naZelo backend, so they prove PiZeLi hands the
 three bricks the right things (a run_id, a Litatoli recorder carrying that
 run_id, an egress controller only when egress is allowed) WITHOUT needing bwrap
 or root — which are environment-dependent. One end-to-end test seals for real
@@ -15,9 +15,9 @@ from pathlib import Path
 
 import pytest
 
-import nazelo_trust.run as run_mod
-from nazelo_trust import TrustRun, TrustError
-from nazelo_trust.run import TrustResult
+import pizeli.run as run_mod
+from pizeli import TrustRun, TrustError
+from pizeli.run import TrustResult
 
 
 class _FakeResult:
@@ -49,7 +49,7 @@ def _install_fake_backend(monkeypatch, captured, *, exit_code=0, result_override
             result.__dict__.update(result_overrides or {})
             return result
 
-    from nazelo_trust import presets as _presets
+    from pizeli import presets as _presets
     from dataclasses import replace
     faked = {
         name: replace(_presets.get(name), build_backend=lambda **kw: _FakeBackend(**kw))
@@ -61,7 +61,7 @@ def _install_fake_backend(monkeypatch, captured, *, exit_code=0, result_override
 
 def _litatoli_binary():
     return (
-        os.environ.get("NAZELO_TRUST_LITATOLI_BINARY")
+        os.environ.get("PIZELI_LITATOLI_BINARY")
         or shutil.which("litatoli")
         or next(
             (p for p in [
@@ -183,8 +183,8 @@ class TestSealing:
         # of the WHOLE statement, and the receipt is embedded. The emitted
         # receipt must verify against statement_binding of the written statement.
         _install_fake_backend(monkeypatch, {})
-        from nazelo_trust.intoto import statement_binding
-        from nazelo_trust.witness import FileWitness, Receipt, verify_receipt
+        from pizeli.intoto import statement_binding
+        from pizeli.witness import FileWitness, Receipt, verify_receipt
 
         wit = FileWitness(tmp_path / "w.key", witness_id="itest")
         out = tmp_path / "att.json"
@@ -247,7 +247,7 @@ class TestPimatikaBrick:
         assert r.egress_governed is True
 
     def test_real_pimatika_decides_allow_and_deny(self, tmp_path):
-        from nazelo_trust.run import _run_pimatika
+        from pizeli.run import _run_pimatika
         probes = [{"target": "https://1.1.1.1", "method": "GET", "payload_kb": 1,
                    "purpose": "probe", "data_class": "public"}]
         digest, decisions, rules, _enf = _run_pimatika(
@@ -300,7 +300,7 @@ class TestWorkloadOutputSealed:
 
         from dataclasses import replace
 
-        from nazelo_trust import presets as _presets
+        from pizeli import presets as _presets
         monkeypatch.setattr(_presets, "_REGISTRY", {
             name: replace(_presets.get(name),
                           build_backend=lambda **kw: _FakeBackend(**kw))
@@ -333,7 +333,7 @@ class TestJaqInRun:
         monkeypatch.setattr(ebpf.EbpfEgressController, "unavailable_reason",
                             staticmethod(lambda: None))
         monkeypatch.setattr(ebpf.EbpfEgressController, "__init__", lambda self, rec: None)
-        from nazelo_trust.jaq import DriftBaseline
+        from pizeli.jaq import DriftBaseline
 
         reconfigs = []
         out = tmp_path / "att.json"
@@ -366,7 +366,7 @@ class TestJaqInRun:
         monkeypatch.setattr(ebpf.EbpfEgressController, "unavailable_reason",
                             staticmethod(lambda: None))
         monkeypatch.setattr(ebpf.EbpfEgressController, "__init__", lambda self, rec: None)
-        from nazelo_trust.jaq import DriftBaseline
+        from pizeli.jaq import DriftBaseline
 
         r = TrustRun(
             workspace=tmp_path / "ws", evidence_log=tmp_path / "chain.jsonl",
@@ -474,7 +474,7 @@ class TestSharedChain:
         _install_fake_backend(monkeypatch, cap)
 
         # The first run's backend seals a protocol block, the second's nothing.
-        from nazelo_trust import presets as _presets
+        from pizeli import presets as _presets
         fake_cls = type(_presets.get(_presets.names()[0]).build_backend())
         real_execute = fake_cls.execute
 
@@ -591,7 +591,7 @@ class TestWorkloadBinding:
         assert r.workload_status == "not-checked"
 
     def test_the_comparison_is_pimatikas(self):
-        """naZelo Trust only carries the paths; PimaTika compares, on the permit it
+        """PiZeLi only carries the paths; PimaTika compares, on the permit it
         verified. An enforcer without the method is refused, not skipped."""
         class Enf:
             def verify_workload(self, code, config, deps):
@@ -608,7 +608,7 @@ class TestWorkloadBinding:
 def test_explicit_no_seal_runs_without_litatoli_or_chain(tmp_path, monkeypatch):
     captured = {}
     _install_fake_backend(monkeypatch, captured)
-    monkeypatch.setenv("NAZELO_TRUST_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setenv("PIZELI_STATE_DIR", str(tmp_path / "state"))
     result = TrustRun(
         workspace=tmp_path / "workspace",
         seal_litatoli=False,
@@ -657,7 +657,7 @@ def test_unsealed_zero_exit_keeps_backend_failure(tmp_path, monkeypatch, problem
 @pytest.mark.parametrize("as_json", [False, True])
 def test_unsealed_cli_rejects_truncated_zero_exit(tmp_path, monkeypatch, as_json):
     from click.testing import CliRunner
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
 
     _install_fake_backend(monkeypatch, {}, result_overrides={"truncated": True})
     args = ["run", "--workspace", str(tmp_path / "ws"), "--no-seal"]
@@ -687,11 +687,11 @@ def test_explicit_no_seal_rejects_attestation_before_execution(tmp_path, monkeyp
 
 def test_no_seal_cli_reports_requested_unsealed_run(tmp_path, monkeypatch):
     from click.testing import CliRunner
-    from nazelo_trust.cli import main
+    from pizeli.cli import main
 
     captured = {}
     _install_fake_backend(monkeypatch, captured)
-    monkeypatch.setenv("NAZELO_TRUST_STATE_DIR", str(tmp_path / "state"))
+    monkeypatch.setenv("PIZELI_STATE_DIR", str(tmp_path / "state"))
     out = CliRunner().invoke(main, [
         "run", "--workspace", str(tmp_path / "workspace"), "--no-seal",
         "--", "echo", "x",
@@ -704,7 +704,7 @@ def test_no_seal_cli_reports_requested_unsealed_run(tmp_path, monkeypatch):
 
 
 def test_pimatika_can_decide_without_litatoli_chain(tmp_path):
-    from nazelo_trust.run import _run_pimatika
+    from pizeli.run import _run_pimatika
 
     log = tmp_path / "no-seal.jsonl"
     probes = [{"target": "https://1.1.1.1", "method": "GET", "payload_kb": 1,
@@ -786,7 +786,7 @@ def test_no_seal_rejects_litatoli_binary_and_invalid_run_id(tmp_path, monkeypatc
 
 
 def test_unsealed_jaq_falls_back_without_chain(tmp_path):
-    from nazelo_trust.run import _RunScope, _allowed_egress_from_chain
+    from pizeli.run import _RunScope, _allowed_egress_from_chain
 
     assert _allowed_egress_from_chain(None, _RunScope("RUN-NO-CHAIN", 0, frozenset())) == {}
 

@@ -1,7 +1,7 @@
-"""Tests for `nazelo-trust doctor`."""
+"""Tests for `pizeli doctor`."""
 from __future__ import annotations
 
-from nazelo_trust.doctor import CAPABILITIES, Check, readiness, run_checks
+from pizeli.doctor import CAPABILITIES, Check, readiness, run_checks
 
 
 def _checks(**oks):

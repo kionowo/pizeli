@@ -1,4 +1,4 @@
-"""`nazelo-trust report`: one run, read back from its sealed chain.
+"""`pizeli report`: one run, read back from its sealed chain.
 
 What has to hold for the page to be worth handing to a reviewer:
 
@@ -19,9 +19,9 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from nazelo_trust.cli import main
-from nazelo_trust.report import ReportError, build_report, render_html
-from nazelo_trust.run import _resolve_litatoli_binary
+from pizeli.cli import main
+from pizeli.report import ReportError, build_report, render_html
+from pizeli.run import _resolve_litatoli_binary
 
 _HERE = Path(__file__).resolve().parent.parent / "examples" / "conclusive"
 _CHAIN = _HERE / "sample-chain.jsonl"

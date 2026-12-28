@@ -1,4 +1,4 @@
-"""`nazelo-trust verify` — the relying party's command. It must exit non-zero on
+"""`pizeli verify` — the relying party's command. It must exit non-zero on
 any problem (the load-bearing CI property) and PROVE an 'attested' ceiling by
 re-verifying the embedded receipt against a pinned key."""
 
@@ -10,13 +10,13 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
-from nazelo_trust.cli import main
-from nazelo_trust.evidence import (
+from pizeli.cli import main
+from pizeli.evidence import (
     Assertion, CertificationSubject, EnforcementStatus, ObservationMode,
     SourceIdentity, Subject, WitnessStatus, validate,
 )
-from nazelo_trust.intoto import runtime_enforcement_statement, statement_binding
-from nazelo_trust.witness import FileWitness, HeadRecord
+from pizeli.intoto import runtime_enforcement_statement, statement_binding
+from pizeli.witness import FileWitness, HeadRecord
 from proofs import passed_suite, proof_assertions
 from witnesses import RemoteWitness
 
@@ -157,7 +157,7 @@ def _dsse_envelope(statement_obj, signing_key):
 
 def test_dsse_verifies_against_the_pinned_producer_key(tmp_path):
     from cryptography.hazmat.primitives.asymmetric import ed25519
-    from nazelo_trust.cli import _verify_dsse
+    from pizeli.cli import _verify_dsse
 
     key = ed25519.Ed25519PrivateKey.generate()
     stmt = _enforced_statement()
@@ -170,7 +170,7 @@ def test_dsse_verifies_against_the_pinned_producer_key(tmp_path):
 
 def test_dsse_rejects_a_foreign_key_and_a_swapped_payload(tmp_path):
     from cryptography.hazmat.primitives.asymmetric import ed25519
-    from nazelo_trust.cli import _verify_dsse
+    from pizeli.cli import _verify_dsse
 
     key = ed25519.Ed25519PrivateKey.generate()
     stmt = _enforced_statement()
@@ -225,7 +225,7 @@ def test_an_explicit_envelope_that_does_not_exist_fails():
 
 def test_chain_head_mismatch_is_caught(monkeypatch, tmp_path):
     # The attestation's chain_head must equal the sealed chain's real head.
-    from nazelo_trust import cli
+    from pizeli import cli
     import subprocess
 
     # A fake litatoli that reports a valid chain, both entries verified.
@@ -236,7 +236,7 @@ def test_chain_head_mismatch_is_caught(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "_resolve_litatoli_binary",
                         lambda _b: "/fake/litatoli", raising=False)
     # Patch the resolver where _verify_chain_and_head imports it.
-    import nazelo_trust.run as run_mod
+    import pizeli.run as run_mod
     monkeypatch.setattr(run_mod, "_resolve_litatoli_binary", lambda _b: "/fake/litatoli")
 
     log = tmp_path / "chain.jsonl"
@@ -257,7 +257,7 @@ def test_chain_head_mismatch_is_caught(monkeypatch, tmp_path):
 
 
 def test_chain_check_requires_a_pinned_signer(tmp_path):
-    from nazelo_trust import cli
+    from pizeli import cli
     log = tmp_path / "chain.jsonl"
     log.write_text(json.dumps({"seq": 1, "blake3_signature": "blake3:H"}) + "\n")
     ok, detail = cli._verify_chain_and_head("/fake", str(log), None, {})

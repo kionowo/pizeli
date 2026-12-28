@@ -13,9 +13,9 @@ import stat
 
 import pytest
 
-from nazelo_trust.witness import (FileWitness, HeadRecord, RekorWitness,
+from pizeli.witness import (FileWitness, HeadRecord, RekorWitness,
                                   TransparencyReceipt, verify_transparency_receipt)
-from nazelo_trust.witness_ledger import HttpLedgerWitness
+from pizeli.witness_ledger import HttpLedgerWitness
 
 from test_transparency_witness import FakeRekorLog
 from witnesses import FakeLedger
