@@ -11,9 +11,6 @@ Exit 0 only when the tighten kept A and dropped B.
 """
 import socket
 import subprocess
-import sys
-
-sys.path.insert(0, "/workspace/_NAZELO/nazelo/src")
 
 from nazelo.backends import start_network_anchor, stop_network_anchor
 from nazelo.ebpf_egress import EbpfEgressController

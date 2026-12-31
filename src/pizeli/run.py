@@ -1,8 +1,8 @@
 """The PiZeLi run: one command, one run_id, optional Litatoli seal.
 
 PiZeLi wires the engines that were built to work together, and stamps a
-single ``run_id`` onto everything so one key joins the whole story of a run
-(ADR-0005). The intended stack is three bricks:
+single ``run_id`` onto everything so one key joins the whole story of a run.
+The intended stack is three bricks:
 
 - **Z**elo    : runs the command in an isolated sandbox,
 - **P**imaTika: DECIDES what the command may send out, from a signed permit,

@@ -63,13 +63,6 @@ def _litatoli_binary():
     return (
         os.environ.get("PIZELI_LITATOLI_BINARY")
         or shutil.which("litatoli")
-        or next(
-            (p for p in [
-                "/workspace/_LITATOLI/litatoli/target/release/litatoli",
-                "/workspace/_LITATOLI/litatoli/target/debug/litatoli",
-            ] if Path(p).exists()),
-            None,
-        )
     )
 
 
@@ -266,7 +259,7 @@ class TestPimatikaBrick:
         assert (tmp_path / "chain.jsonl").exists()   # decisions sealed
 
     def test_projection_keeps_an_explicit_nondefault_port(self):
-        # The P0 bug: `https://api:8443` must project to port 8443, NOT "api on
+        # The bug: `https://api:8443` must project to port 8443, NOT "api on
         # every port". Trust relies on the verified translator for this; guard it.
         from pimatika_nazelo.translate import (
             contracts_to_targets, translation_to_nazelo_rules)

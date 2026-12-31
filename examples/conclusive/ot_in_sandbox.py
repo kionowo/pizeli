@@ -14,10 +14,7 @@ import ipaddress
 import socket
 import struct
 import subprocess
-import sys
 import threading
-
-sys.path.insert(0, "/workspace/_NAZELO/nazelo/src")
 
 from nazelo.backends import _LOCAL_ANCHORS, start_network_anchor, stop_network_anchor
 from nazelo.ebpf_egress import EbpfEgressController

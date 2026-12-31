@@ -176,5 +176,5 @@ litatoli query --log-file examples/conclusive/sample-chain.jsonl --run-id RUN-CO
 # 12 entries with run_id=RUN-CONCLUSIVE
 ```
 
-That is the ADR-0005 correlation key, end to end: PimaTika's semantic decisions
+That is the correlation key, end to end: PimaTika's semantic decisions
 and naZelo's enforcement, selected by one signed field, verifiable in one chain.

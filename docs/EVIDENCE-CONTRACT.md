@@ -57,7 +57,7 @@ Every assertion carries these fields. A missing required field ⇒ refuse to emi
 | `policy_digest` | The signed permit/policy in force, or `null` + reason. |
 | `artifact_digest` | The workload artifact, or `null` + reason. |
 | `witness_status` | `none` \| `local-pin` \| `local-witness:<witness_id>` \| `external:<witness_id>`. A witness whose key is held on the producer's host (`FileWitness`) is `local-witness`: its signature is real, and it is no external witness. Only an independently operated one — a transparency log, a SCITT service, a TSA, a registry the customer runs — is `external`. |
-| `run_id` | Correlation key across all three engines (ADR-0005). |
+| `run_id` | Correlation key across all three engines. |
 | `sealed` | Chain `seq` / `prev_hash` + signature (integrity). |
 
 **Every assertion is the run's.** The verifier and the receipt reader refuse

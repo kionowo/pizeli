@@ -24,10 +24,6 @@ def _litatoli():
     return (
         os.environ.get("PIZELI_LITATOLI_BINARY")
         or shutil.which("litatoli")
-        or next((p for p in [
-            "/workspace/_LITATOLI/litatoli/target/release/litatoli",
-            "/workspace/_LITATOLI/litatoli/target/debug/litatoli",
-        ] if Path(p).exists()), None)
     )
 
 

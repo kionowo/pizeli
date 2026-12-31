@@ -146,7 +146,7 @@ unsealed, writes no attestation and receives no cryptographic assurance claim.
 ## 4. Verify the chain offline
 
 The same `run_id` is stamped onto every PimaTika egress decision, every sandbox
-event, and every sealed chain entry (ADR-0005). Hand it to your dashboards, your
+event, and every sealed chain entry. Hand it to your dashboards, your
 CI, or Litatoli directly, and one query returns everything that happened in one
 run — the semantic decisions and the sandbox lifecycle, in one signed chain.
 

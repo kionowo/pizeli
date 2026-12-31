@@ -73,8 +73,8 @@ jobs:
               "$2"
           }
           clone nazelo   .engines/nazelo
-          clone pimatika _PIMATIKA/pimatika
-          clone litatoli _LITATOLI/litatoli
+          clone pimatika .engines/pimatika
+          clone litatoli .engines/litatoli
           git config --global url."https://x-access-token:${{ steps.token.outputs.token }}@github.com/kionowo/litatoli".insteadOf "https://github.com/kionowo/litatoli"
           echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
 
@@ -87,15 +87,15 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: |
-            _LITATOLI/litatoli
-            _PIMATIKA/pimatika
+            .engines/litatoli
+            .engines/pimatika
 
       - name: Build the two Rust engines
         # Release, because that is the binary the tests reach for first and the
         # one a customer runs.
         run: |
-          cargo build --release --manifest-path _LITATOLI/litatoli/Cargo.toml
-          cargo build --release --manifest-path _PIMATIKA/pimatika/Cargo.toml
+          cargo build --release --manifest-path .engines/litatoli/Cargo.toml
+          cargo build --release --manifest-path .engines/pimatika/Cargo.toml
 
       - name: Install
         run: |
@@ -131,19 +131,19 @@ jobs:
           # `pimatika` the Python package is a maturin build of the Rust crate
           # in pimatika/python — it is not on any index, so pip cannot satisfy
           # the dependency by name and the install stopped there.
-          pip install _PIMATIKA/pimatika/python
-          pip install -e _PIMATIKA/pimatika/integrations/nazelo
+          pip install .engines/pimatika/python
+          pip install -e .engines/pimatika/integrations/nazelo
           # The service example writes its permit as cluster policies too.
-          pip install -e _PIMATIKA/pimatika/integrations/kubernetes
+          pip install -e .engines/pimatika/integrations/kubernetes
           pip install -e ".[dev]"
 
       - name: Seal needs a key, and only keygen makes one
         run: |
-          BIN=$PWD/_LITATOLI/litatoli/target/release/litatoli
+          BIN=$PWD/.engines/litatoli/target/release/litatoli
           mkdir -p "$HOME/.config/litatoli"
           "$BIN" keygen
           echo "PIZELI_LITATOLI_BINARY=$BIN" >> "$GITHUB_ENV"
-          echo "PIMATIKA_CLI=$PWD/_PIMATIKA/pimatika/target/release/pimatika-cli" >> "$GITHUB_ENV"
+          echo "PIMATIKA_CLI=$PWD/.engines/pimatika/target/release/pimatika-cli" >> "$GITHUB_ENV"
           echo "LITATOLI_KEY_FILE=$HOME/.config/litatoli/signing.key" >> "$GITHUB_ENV"
 
       # The example manifests are NOT re-signed here. They are signed with the
@@ -193,9 +193,9 @@ jobs:
           W="$RUNNER_TEMP/wheels"; V="$RUNNER_TEMP/clean"
           rm -rf "$W" "$V"; mkdir -p "$W"
           python -m pip wheel --no-deps --wheel-dir "$W" \
-            . _PIMATIKA/pimatika/integrations/nazelo .engines/nazelo
+            . .engines/pimatika/integrations/nazelo .engines/nazelo
           python -m maturin build --release -i python \
-            --manifest-path _PIMATIKA/pimatika/python/Cargo.toml --out "$W"
+            --manifest-path .engines/pimatika/python/Cargo.toml --out "$W"
           python -m venv "$V"
           "$V/bin/python" -m pip install --no-index --no-deps "$W"/*.whl
           "$V/bin/python" -m pip install --find-links "$W" "pizeli[transparency]"

@@ -38,14 +38,11 @@ def litatoli_binary() -> str | None:
     """The Litatoli binary, by the order every test here agrees on.
 
     The environment variable first, because that is the one a caller controls;
-    then the PATH; then the developer layout, which is a convenience and not a
-    contract.
+    then the PATH.
     """
     return _first_existing(
         os.environ.get("PIZELI_LITATOLI_BINARY"),
         shutil.which("litatoli"),
-        "/workspace/_LITATOLI/litatoli/target/release/litatoli",
-        "/workspace/_LITATOLI/litatoli/target/debug/litatoli",
     )
 
 
@@ -53,8 +50,6 @@ def pimatika_cli() -> str | None:
     return _first_existing(
         os.environ.get("PIMATIKA_CLI"),
         shutil.which("pimatika-cli"),
-        "/workspace/_PIMATIKA/pimatika/target/release/pimatika-cli",
-        "/workspace/_PIMATIKA/pimatika/target/debug/pimatika-cli",
     )
 
 

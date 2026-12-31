@@ -4,6 +4,8 @@ portable, third-party-verifiable attestation — fail-closed on the artifact."""
 from __future__ import annotations
 
 import json
+import os
+import shutil
 from pathlib import Path
 
 import pytest
@@ -97,10 +99,10 @@ def test_sign_without_intoto_is_a_usage_error():
     assert "nothing to sign" in res.output
 
 
-_LITATOLI = Path("/workspace/_LITATOLI/litatoli/target/debug/litatoli")
+_LITATOLI = os.environ.get("PIZELI_LITATOLI_BINARY") or shutil.which("litatoli")
 
 
-@pytest.mark.skipif(not _LITATOLI.exists(), reason="litatoli debug binary not built")
+@pytest.mark.skipif(not _LITATOLI, reason="litatoli binary absent")
 def test_sign_produces_a_dsse_envelope(tmp_path, monkeypatch):
     import subprocess
     key = tmp_path / "ed25519.key"

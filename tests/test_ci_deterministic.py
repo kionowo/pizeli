@@ -31,7 +31,6 @@ def _litatoli_dir():
     b = _first_existing(
         os.environ.get("PIZELI_LITATOLI_BINARY"),
         shutil.which("litatoli"),
-        "/workspace/_LITATOLI/litatoli/target/release/litatoli",
     )
     return str(Path(b).parent) if b else None
 
@@ -40,7 +39,6 @@ def _pimatika_cli():
     return _first_existing(
         os.environ.get("PIMATIKA_CLI"),
         shutil.which("pimatika-cli"),
-        "/workspace/_PIMATIKA/pimatika/target/release/pimatika-cli",
     )
 
 
